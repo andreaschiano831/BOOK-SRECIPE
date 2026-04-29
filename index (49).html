@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>La Mia Cucina · Manuale & Ricettario</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cormorant+SC:wght@300;400;600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:"DM Sans",system-ui,sans-serif;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+.fd{font-family:"Cormorant Garamond",Georgia,serif}
+.fsc{font-family:"Cormorant SC",Georgia,serif}
+.fs{font-family:"DM Sans",system-ui,sans-serif}
+
+/* ── TEMI ──────────────────────────────────────────────────── */
+body{
+  --bg:#F5EFE0;--bg2:#EDE5D0;--bg3:#E0D5BC;
+  --ink:#1A1410;--ink2:#2A2018;
+  --acc:#8B6408;--acc2:#A8772A;--acc3:#C4933A;
+  --glow:rgba(139,100,8,.12);--rim:rgba(139,100,8,.22);
+  --smoke:#6E6050;--smoke2:#9A8A78;--smoke3:#C2B49E;
+  --card:#FDFAF3;--ctrl:#EAE0CB;--cb:rgba(139,100,8,.22);
+  --sh:0 2px 8px rgba(26,20,16,.09);--shm:0 8px 28px rgba(26,20,16,.13);--r:8px
+}
+body.t-ebano{
+  --bg:#0E0C09;--bg2:#141210;--bg3:#1C1A16;--ink:#EDE5D0;--ink2:#CFC3A8;
+  --acc:#B8962C;--acc2:#D4AE42;--acc3:#E8C458;
+  --glow:rgba(184,150,44,.14);--rim:rgba(184,150,44,.24);
+  --smoke:#8A7A68;--smoke2:#6A5A48;--smoke3:#4A3A28;
+  --card:#141210;--ctrl:#1C1A16;--cb:rgba(184,150,44,.22);
+  --sh:0 2px 8px rgba(0,0,0,.4);--shm:0 8px 28px rgba(0,0,0,.5)
+}
+body.t-bordeaux{
+  --bg:#1A0A10;--bg2:#240E16;--bg3:#2E141E;--ink:#F0E4E8;--ink2:#D4C0C8;
+  --acc:#C49060;--acc2:#D4A878;--acc3:#E4BC90;
+  --glow:rgba(196,144,96,.12);--rim:rgba(196,144,96,.22);
+  --smoke:#8A7278;--smoke2:#6A5258;--smoke3:#4A3238;
+  --card:#240E16;--ctrl:#2E141E;--cb:rgba(196,144,96,.22);
+  --sh:0 2px 8px rgba(0,0,0,.4);--shm:0 8px 28px rgba(0,0,0,.5)
+}
+body.t-ottanio{
+  --bg:#081418;--bg2:#0C1E24;--bg3:#102830;--ink:#E4F0EE;--ink2:#C0D4D0;
+  --acc:#7AB8A8;--acc2:#8CCCC0;--acc3:#A0E0D4;
+  --glow:rgba(122,184,168,.12);--rim:rgba(122,184,168,.22);
+  --smoke:#789090;--smoke2:#587070;--smoke3:#385050;
+  --card:#0C1E24;--ctrl:#102830;--cb:rgba(122,184,168,.22);
+  --sh:0 2px 8px rgba(0,0,0,.4);--shm:0 8px 28px rgba(0,0,0,.5)
+}
+body.t-carta{
+  --bg:#EDE4D0;--bg2:#E4D8C0;--bg3:#D8C8A8;--ink:#1E1810;--ink2:#302818;
+  --acc:#8B6020;--acc2:#A87830;--acc3:#C89040;
+  --glow:rgba(139,96,32,.10);--rim:rgba(139,96,32,.20);
+  --smoke:#786050;--smoke2:#A08870;--smoke3:#C8B098;
+  --card:#F5EDD8;--ctrl:#DDD0B4;--cb:rgba(120,96,60,.22);
+  --sh:0 2px 8px rgba(20,16,10,.1);--shm:0 8px 28px rgba(20,16,10,.13)
+}
+
+/* ── LANDING ──────────────────────────────────────────────── */
+#landing{min-height:100vh;display:flex;flex-direction:column;background:var(--bg);transition:opacity .3s}
+#landing.gone{opacity:0;pointer-events:none;position:fixed;inset:0}
+
+.land-top{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(1.6rem,5vw,2.4rem) 1.5rem clamp(.8rem,2vw,1.4rem)}
+.t-bar{display:flex;justify-content:center;align-items:center;gap:.7rem;margin-bottom:1.4rem}
+.t-lbl{font-size:.46rem;letter-spacing:.26em;text-transform:uppercase;color:var(--smoke2)}
+.t-dot{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2.5px solid transparent;transition:transform .18s,border-color .18s;flex-shrink:0}
+.t-dot.on{border-color:var(--acc2);transform:scale(1.22)}
+.t-dot[data-t="t-crema"]{background:#C4933A}
+.t-dot[data-t="t-ebano"]{background:#1A1810;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.t-dot[data-t="t-bordeaux"]{background:#6B1428}
+.t-dot[data-t="t-ottanio"]{background:#0D4050}
+.t-dot[data-t="t-carta"]{background:#C8A060}
+
+.land-emblem{width:clamp(100px,22vw,136px);height:clamp(100px,22vw,136px);border-radius:50%;border:2px solid var(--acc2);display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;background:var(--card);box-shadow:0 0 0 8px var(--glow),var(--shm);font-size:clamp(2.4rem,8vw,3.6rem)}
+.land-ey{font-size:.54rem;letter-spacing:.28em;color:var(--smoke2);text-transform:uppercase;margin-bottom:.5rem}
+.land-h{font-size:clamp(2rem,7vw,3rem);font-weight:300;letter-spacing:.04em;color:var(--ink);line-height:1.05}
+.land-h em{font-style:italic;color:var(--acc2)}
+.land-rule{display:flex;align-items:center;gap:.8rem;margin:.9rem auto 0;max-width:180px}
+.land-rule::before,.land-rule::after{content:"";flex:1;height:1px;background:var(--rim)}
+.land-rule span{color:var(--acc3);font-size:.48rem;letter-spacing:.32em}
+
+.land-panels{flex:1;display:flex;flex-direction:column;min-height:54vh}
+@media(min-width:640px){.land-panels{flex-direction:row}}
+.panel{flex:1;position:relative;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(16vh,108px);transition:flex .44s cubic-bezier(.23,1,.32,1);-webkit-tap-highlight-color:transparent}
+@media(min-width:640px){.panel{min-height:50vh}.panel:hover{flex:1.7}}
+.panel-bg{position:absolute;inset:0;transition:transform .44s cubic-bezier(.23,1,.32,1)}
+.panel:hover .panel-bg,.panel:active .panel-bg{transform:scale(1.05)}
+
+/* Panel gradients */
+.panel[data-sec="ricette"] .panel-bg{background:linear-gradient(155deg,#2A1006,#5C2C10,#8A4820)}
+.panel[data-sec="manuali"] .panel-bg{background:linear-gradient(155deg,#060C1A,#0E2040,#183060)}
+.panel[data-sec="tutti"]   .panel-bg{background:linear-gradient(155deg,#101008,#1C1C10,#2C2818)}
+
+body.t-ebano .panel[data-sec="ricette"] .panel-bg{background:linear-gradient(155deg,#200800,#481800,#703000)}
+body.t-ebano .panel[data-sec="manuali"] .panel-bg{background:linear-gradient(155deg,#000818,#001030,#002048)}
+body.t-ebano .panel[data-sec="tutti"]   .panel-bg{background:linear-gradient(155deg,#0A0800,#201800,#362C00)}
+body.t-bordeaux .panel[data-sec="ricette"] .panel-bg{background:linear-gradient(155deg,#3D1800,#6B2C10,#8A3818)}
+body.t-bordeaux .panel[data-sec="manuali"] .panel-bg{background:linear-gradient(155deg,#180010,#380024,#500038)}
+body.t-bordeaux .panel[data-sec="tutti"]   .panel-bg{background:linear-gradient(155deg,#200010,#38001C,#500028)}
+body.t-ottanio .panel[data-sec="ricette"] .panel-bg{background:linear-gradient(155deg,#0A1808,#182E10,#264820)}
+body.t-ottanio .panel[data-sec="manuali"] .panel-bg{background:linear-gradient(155deg,#001818,#003030,#004848)}
+body.t-ottanio .panel[data-sec="tutti"]   .panel-bg{background:linear-gradient(155deg,#040C0C,#0A1818,#102424)}
+
+.panel-content{position:relative;z-index:1;padding:clamp(.9rem,2.5vw,1.4rem) clamp(1rem,3vw,1.8rem);display:flex;align-items:flex-end;justify-content:space-between}
+.panel-ico{font-size:clamp(1.4rem,3.5vw,2rem);margin-bottom:.25rem;opacity:.88}
+.panel-label{font-family:"Cormorant SC",Georgia,serif;font-size:clamp(.52rem,1.4vw,.7rem);letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:.18rem}
+.panel-title{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.5rem,4vw,2.2rem);font-weight:300;color:#fff;line-height:1}
+.panel-title em{font-style:italic;color:rgba(255,255,255,.75)}
+.panel-count{font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.42);margin-top:.25rem}
+.panel-arr{font-size:clamp(.8rem,2vw,1rem);color:rgba(255,255,255,.4);align-self:center;transition:transform .28s}
+.panel:hover .panel-arr{transform:translateX(5px)}
+
+/* ── APP ──────────────────────────────────────────────────── */
+#app{display:none;min-height:100vh;background:var(--bg);flex-direction:column}
+#app.visible{display:flex}
+
+/* TOPBAR */
+.topbar{background:var(--bg2);border-bottom:1px solid var(--rim);position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:.6rem;padding:.55rem 1rem;box-shadow:var(--sh)}
+.topbar-back{background:none;border:1px solid var(--cb);border-radius:6px;padding:.3rem .7rem;color:var(--acc2);cursor:pointer;font-size:.7rem;letter-spacing:.08em;font-family:"Cormorant SC",serif;transition:background .14s}
+.topbar-back:hover{background:var(--ctrl)}
+.topbar-title{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.2rem;font-weight:300;color:var(--ink);flex:1}
+.topbar-title em{font-style:italic;color:var(--acc2)}
+.topbar-actions{display:flex;gap:.5rem;align-items:center}
+
+/* SEARCH */
+.search-bar{padding:.7rem 1rem;background:var(--bg);border-bottom:1px solid var(--rim)}
+.search-inner{max-width:960px;margin:0 auto;position:relative}
+.search-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--smoke2);font-size:.85rem;pointer-events:none}
+.search-inp{width:100%;padding:.6rem .9rem .6rem 2.2rem;border:1.5px solid var(--cb);border-radius:var(--r);background:var(--card);color:var(--ink);font-size:1rem;font-family:"Cormorant Garamond",serif;outline:none;transition:border-color .16s;-webkit-appearance:none}
+.search-inp::placeholder{color:var(--smoke2);font-style:italic}
+.search-inp:focus{border-color:var(--acc2)}
+
+/* FILTERS */
+.filters{padding:.6rem 1rem;background:var(--bg2);border-bottom:1px solid var(--rim);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.filters::-webkit-scrollbar{height:3px}
+.filters::-webkit-scrollbar-thumb{background:var(--rim);border-radius:2px}
+.filters-inner{display:flex;gap:.5rem;align-items:center;max-width:960px;margin:0 auto;flex-wrap:nowrap;min-width:max-content}
+.filter-lbl{font-size:.48rem;letter-spacing:.22em;text-transform:uppercase;color:var(--smoke2);white-space:nowrap;margin-right:.15rem}
+.filter-chip{padding:.28rem .8rem;border-radius:20px;border:1.5px solid var(--cb);background:transparent;color:var(--smoke);font-size:.7rem;font-family:"Cormorant SC",serif;letter-spacing:.1em;cursor:pointer;transition:all .16s;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.filter-chip.on{background:var(--acc2);border-color:var(--acc2);color:#fff}
+.filter-sep{width:1px;height:16px;background:var(--rim);margin:0 .2rem;flex-shrink:0}
+
+/* INGREDIENT FILTERS */
+.ing-filters{padding:.5rem 1rem;background:var(--bg);border-bottom:1px solid var(--rim);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ing-filters::-webkit-scrollbar{height:3px}
+.ing-filters::-webkit-scrollbar-thumb{background:var(--rim);border-radius:2px}
+.ing-inner{display:flex;gap:.4rem;align-items:center;max-width:960px;margin:0 auto;flex-wrap:nowrap;min-width:max-content}
+.ing-chip{padding:.22rem .65rem;border-radius:20px;border:1px solid var(--cb);background:transparent;color:var(--smoke2);font-size:.64rem;font-family:"DM Sans",sans-serif;cursor:pointer;transition:all .16s;white-space:nowrap}
+.ing-chip.on{background:var(--acc3);border-color:var(--acc3);color:#fff}
+
+/* GRID */
+.content{flex:1;padding:.9rem 1rem 3rem;max-width:960px;margin:0 auto;width:100%}
+.section-title{font-family:"Cormorant SC",serif;font-size:.52rem;letter-spacing:.28em;text-transform:uppercase;color:var(--smoke2);margin-bottom:.8rem;display:flex;align-items:center;gap:.6rem}
+.section-title::after{content:"";flex:1;height:1px;background:var(--rim)}
+.results-count{font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--smoke3)}
+
+.grid{display:grid;gap:.75rem;grid-template-columns:1fr}
+@media(min-width:480px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+/* CARD */
+.card{background:var(--card);border:1px solid var(--rim);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:box-shadow .2s,transform .18s;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column}
+.card:hover{box-shadow:var(--shm);transform:translateY(-2px)}
+.card:active{transform:translateY(0)}
+.card-stripe{height:3px}
+.card-body{padding:.9rem 1rem .8rem;flex:1;display:flex;flex-direction:column;gap:.45rem}
+.card-meta{display:flex;justify-content:space-between;align-items:center}
+.card-badge{font-size:.46rem;letter-spacing:.2em;text-transform:uppercase;padding:.18rem .55rem;border-radius:12px;font-family:"Cormorant SC",serif}
+.card-type{font-size:.44rem;letter-spacing:.18em;text-transform:uppercase;color:var(--smoke2);font-family:"Cormorant SC",serif}
+.card-title{font-family:"Cormorant Garamond",serif;font-size:1.12rem;font-weight:600;color:var(--ink);line-height:1.25}
+.card-book{font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:var(--smoke2)}
+.card-desc{font-family:"Cormorant Garamond",serif;font-size:.88rem;color:var(--smoke);line-height:1.55;font-style:italic;flex:1}
+.card-footer{display:flex;gap:.7rem;align-items:center;margin-top:.3rem;padding-top:.5rem;border-top:1px solid var(--rim)}
+.card-tag{font-size:.52rem;letter-spacing:.1em;color:var(--smoke2);font-family:"DM Sans",sans-serif}
+.card-time{font-size:.55rem;color:var(--smoke2);font-family:"DM Sans",sans-serif;margin-left:auto}
+.card-diff{font-size:.55rem}
+
+/* EMPTY */
+.empty{text-align:center;padding:3.5rem 1rem;color:var(--smoke2)}
+.empty-ico{font-size:2.8rem;margin-bottom:.8rem;opacity:.5}
+.empty-h{font-family:"Cormorant Garamond",serif;font-size:1.3rem;font-weight:300;font-style:italic;color:var(--ink2);margin-bottom:.35rem}
+.empty-p{font-size:.75rem;line-height:1.6}
+
+/* MODAL DETAIL */
+.modal-bg{position:fixed;inset:0;background:rgba(10,7,3,.6);backdrop-filter:blur(5px);z-index:80;display:flex;align-items:flex-end;justify-content:center;padding:0;opacity:0;pointer-events:none;transition:opacity .26s}
+.modal-bg.open{opacity:1;pointer-events:all}
+@media(min-width:600px){.modal-bg{align-items:center;padding:1.5rem}}
+.modal{background:var(--card);border-radius:16px 16px 0 0;max-width:620px;width:100%;max-height:92vh;overflow-y:auto;transition:transform .28s cubic-bezier(.23,1,.32,1);transform:translateY(60px)}
+@media(min-width:600px){.modal{border-radius:12px;transform:translateY(0) scale(.97)}}
+.modal-bg.open .modal{transform:translateY(0) scale(1)}
+.modal-pull{width:36px;height:4px;background:var(--smoke3);border-radius:2px;margin:10px auto 0;display:block}
+@media(min-width:600px){.modal-pull{display:none}}
+.modal-head{padding:1.2rem 1.2rem .9rem;position:relative}
+.modal-close{position:absolute;top:1rem;right:1rem;width:30px;height:30px;border-radius:50%;background:var(--ctrl);border:none;cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center;color:var(--smoke)}
+.modal-badge{display:inline-block;font-size:.46rem;letter-spacing:.2em;text-transform:uppercase;padding:.2rem .6rem;border-radius:12px;font-family:"Cormorant SC",serif;margin-bottom:.6rem}
+.modal-title{font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:400;color:var(--ink);line-height:1.15;margin-bottom:.25rem}
+.modal-book{font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--smoke2);font-family:"Cormorant SC",serif}
+.modal-stats{display:flex;gap:1rem;margin-top:.7rem;padding-top:.7rem;border-top:1px solid var(--rim)}
+.modal-stat{display:flex;flex-direction:column;gap:.1rem}
+.modal-stat-lbl{font-size:.44rem;letter-spacing:.2em;text-transform:uppercase;color:var(--smoke3)}
+.modal-stat-val{font-size:.85rem;color:var(--ink2);font-family:"Cormorant Garamond",serif}
+.modal-body{padding:.2rem 1.2rem 1.5rem;display:flex;flex-direction:column;gap:1.1rem}
+.modal-section-h{font-family:"Cormorant SC",serif;font-size:.5rem;letter-spacing:.24em;text-transform:uppercase;color:var(--acc2);margin-bottom:.55rem;display:flex;align-items:center;gap:.5rem}
+.modal-section-h::after{content:"";flex:1;height:1px;background:var(--rim)}
+.modal-desc{font-family:"Cormorant Garamond",serif;font-size:1rem;line-height:1.7;color:var(--ink2);font-style:italic}
+.modal-ing-list{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.modal-ing-list li{font-family:"Cormorant Garamond",serif;font-size:.95rem;color:var(--ink2);display:flex;align-items:baseline;gap:.5rem;padding:.3rem 0;border-bottom:1px dashed var(--rim)}
+.modal-ing-list li::before{content:"—";color:var(--acc3);font-size:.7rem;flex-shrink:0}
+.modal-steps{list-style:none;counter-reset:step;display:flex;flex-direction:column;gap:.75rem}
+.modal-steps li{counter-increment:step;font-family:"Cormorant Garamond",serif;font-size:.95rem;color:var(--ink2);line-height:1.6;display:flex;gap:.75rem}
+.modal-steps li::before{content:counter(step);width:22px;height:22px;border-radius:50%;background:var(--acc2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.6rem;flex-shrink:0;margin-top:.15rem;font-family:"DM Sans",sans-serif}
+.modal-manual-sec{border-left:3px solid var(--acc3);padding:.55rem 0 .55rem .9rem;display:flex;flex-direction:column;gap:.25rem}
+.modal-manual-sec-h{font-family:"Cormorant SC",serif;font-size:.75rem;font-weight:600;color:var(--ink);letter-spacing:.05em}
+.modal-manual-sec-p{font-family:"Cormorant Garamond",serif;font-size:.92rem;color:var(--smoke);line-height:1.6;font-style:italic}
+.modal-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.modal-tag{padding:.22rem .65rem;border-radius:14px;background:var(--ctrl);color:var(--smoke);font-size:.62rem;font-family:"DM Sans",sans-serif}
+
+/* SCROLL */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--rim);border-radius:3px}
+
+/* FAB */
+.fab{position:fixed;bottom:1.4rem;right:1.2rem;z-index:50;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--acc2),var(--acc3));border:none;cursor:pointer;box-shadow:0 4px 18px var(--glow),0 2px 6px rgba(0,0,0,.18);display:none;align-items:center;justify-content:center;font-size:1.2rem;transition:transform .18s;-webkit-tap-highlight-color:transparent}
+.fab:hover{transform:scale(1.06)}
+.fab:active{transform:scale(.95)}
+#app.visible .fab{display:flex}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     LANDING
+════════════════════════════════════════════════════════ -->
+<div id="landing">
+  <div class="land-top">
+    <!-- Tema -->
+    <div class="t-bar">
+      <span class="t-lbl fsc">Tema</span>
+      <div class="t-dot on" data-t="t-crema" title="Crema"></div>
+      <div class="t-dot" data-t="t-ebano" title="Ebano"></div>
+      <div class="t-dot" data-t="t-bordeaux" title="Bordeaux"></div>
+      <div class="t-dot" data-t="t-ottanio" title="Ottanio"></div>
+      <div class="t-dot" data-t="t-carta" title="Carta"></div>
+    </div>
+
+    <div class="land-emblem">🍽️</div>
+    <p class="land-ey fsc">Manuale & Ricettario</p>
+    <h1 class="land-h fd">La <em>Mia</em> Cucina</h1>
+    <div class="land-rule"><span>✦</span></div>
+  </div>
+
+  <div class="land-panels">
+    <div class="panel" data-sec="ricette">
+      <div class="panel-bg"></div>
+      <div class="panel-content">
+        <div>
+          <div class="panel-ico">🍝</div>
+          <p class="panel-label fsc">Sezione</p>
+          <h2 class="panel-title fd">Ri<em>cette</em></h2>
+          <p class="panel-count fsc" id="cnt-ricette">— ricette</p>
+        </div>
+        <span class="panel-arr">›</span>
+      </div>
+    </div>
+
+    <div class="panel" data-sec="manuali">
+      <div class="panel-bg"></div>
+      <div class="panel-content">
+        <div>
+          <div class="panel-ico">📖</div>
+          <p class="panel-label fsc">Sezione</p>
+          <h2 class="panel-title fd">Ma<em>nuali</em></h2>
+          <p class="panel-count fsc" id="cnt-manuali">— manuali</p>
+        </div>
+        <span class="panel-arr">›</span>
+      </div>
+    </div>
+
+    <div class="panel" data-sec="tutti">
+      <div class="panel-bg"></div>
+      <div class="panel-content">
+        <div>
+          <div class="panel-ico">✦</div>
+          <p class="panel-label fsc">Sezione</p>
+          <h2 class="panel-title fd">Tut<em>to</em></h2>
+          <p class="panel-count fsc" id="cnt-tutti">— voci</p>
+        </div>
+        <span class="panel-arr">›</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     APP
+════════════════════════════════════════════════════════ -->
+<div id="app">
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <button class="topbar-back fsc" id="btnBack">← Indietro</button>
+    <span class="topbar-title fd" id="topbarTitle">La <em>Mia</em> Cucina</span>
+    <div class="topbar-actions">
+      <div class="t-bar" style="margin:0;gap:.45rem">
+        <div class="t-dot" data-t="t-crema" style="width:16px;height:16px"></div>
+        <div class="t-dot" data-t="t-ebano" style="width:16px;height:16px"></div>
+        <div class="t-dot" data-t="t-bordeaux" style="width:16px;height:16px"></div>
+        <div class="t-dot" data-t="t-ottanio" style="width:16px;height:16px"></div>
+        <div class="t-dot" data-t="t-carta" style="width:16px;height:16px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <div class="search-bar">
+    <div class="search-inner">
+      <span class="search-ico">⌕</span>
+      <input class="search-inp fd" id="searchInp" type="search" placeholder="Cerca per nome, ingrediente, tecnica…" autocomplete="off">
+    </div>
+  </div>
+
+  <!-- Filters: Libri -->
+  <div class="filters" id="filterBooks">
+    <div class="filters-inner">
+      <span class="filter-lbl fsc">Libro</span>
+      <!-- populated by JS -->
+    </div>
+  </div>
+
+  <!-- Filters: Ingredienti -->
+  <div class="ing-filters" id="filterIng">
+    <div class="ing-inner">
+      <span class="filter-lbl fsc" style="font-size:.44rem">Ingrediente</span>
+      <!-- populated by JS -->
+    </div>
+  </div>
+
+  <!-- Grid -->
+  <div class="content">
+    <p class="section-title fsc" id="gridTitle">Tutti <span class="results-count" id="resultsCount"></span></p>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="emptyState" style="display:none">
+      <div class="empty-ico">🍽️</div>
+      <p class="empty-h fd">Nessun risultato</p>
+      <p class="empty-p fs">Prova a modificare la ricerca o i filtri</p>
+    </div>
+  </div>
+</div>
+
+<!-- FAB -->
+<button class="fab" id="fab" title="Aggiungi">＋</button>
+
+<!-- ═══════════════════════════════════════════════════════
+     MODAL DETTAGLIO
+════════════════════════════════════════════════════════ -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal" id="modal">
+    <span class="modal-pull"></span>
+    <div class="modal-head" id="modalHead"></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     DATI
+════════════════════════════════════════════════════════ -->
+<script>
+// ═══════════════ DATI ═══════════════════════════════════════════
+// Aggiungi qui i tuoi libri e ricette!
+// Ogni libro ha: id, label, color (hex gradient start), icon
+var BOOKS = [
+  { id:"grammatica", label:"Grammatica dei Sapori – N. Segnit · Gribaudo 2023", color:"#1a2010", icon:"📗" },
+  { id:"escoffier",  label:"Escoffier · Le Guide Culinaire",                    color:"#4a2800", icon:"📕" },
+  { id:"artusi",     label:"Artusi · La Scienza in Cucina",                     color:"#3a1800", icon:"📙" },
+  { id:"robuchon",   label:"Robuchon · Tutto Robuchon",                         color:"#002840", icon:"📘" },
+  { id:"appunti",    label:"Appunti di Cucina",                                 color:"#1a1a0a", icon:"📒" },
+];
+
+// type: "ricetta" | "manuale"
+// subcategory è opzionale — usato per raggruppare dentro la categoria
+var ITEMS = [
+  /* ══════════════════════════════════════════════════════════
+   * GRAMMATICA DEI SAPORI – N. Segnit · Gribaudo 2023
+   * ══════════════════════════════════════════════════════════ */
+  // RICETTE — LEGUMI
+  { id:201, type:"ricetta", title:"Stufato di Fagioli Neri all'Arancia", book:"grammatica", category:"Legumi", subcategory:"Fagioli Neri", tags:["fagioli neri","arancia","aglio","zenzero","anice stellato","soia"], ingredients:["2 lattine 400 g fagioli neri","500 ml succo d'arancia fresco","20 g aglio e zenzero tritati","2 semi anice stellato","3 foglie di lime","4 cucchiaini salsa di soia","2 cucchiaini zucchero di canna","¼ cucchiaino sale","Coriandolo e peperoncino per guarnire"], time:"35 min", difficulty:"Facile", portions:4, desc:"Fagioli neri brasati nel succo d'arancia con anice stellato. Ispirato alla cucina vietnamita, sapori vibranti e tecnica semplice.", steps:["Soffriggi aglio e zenzero in olio di arachidi fino a doratura.","Versa il succo d'arancia, aggiungi anice stellato, foglie di lime, salsa di soia, sale e zucchero.","Cuoci a fuoco lento 10 minuti.","Aggiungi i fagioli scolati. Porta a ebollizione poi abbassa a fuoco lento.","Cuoci 20 minuti. Servi con riso al gelsomino, coriandolo e peperoncino a fette."] },
+  { id:202, type:"ricetta", title:"Brownies di Fagioli Neri e Cacao", book:"grammatica", category:"Dolci e Dessert", subcategory:"Fagioli Neri", tags:["fagioli neri","cacao","uova","vaniglia","zucchero di canna"], ingredients:["1 lattina 400 g fagioli neri (scolati)","3 cucchiai olio di girasole","2 cucchiaini pasta di vaniglia","2 uova + 2 tuorli","3 cucchiai cacao in polvere","125 g zucchero di canna chiaro","¼ cucchiaino bicarbonato","Qualche pizzico di sale"], time:"45 min", difficulty:"Media", portions:16, desc:"I fagioli neri sostituiscono farina e cioccolato. Il cacao e la vaniglia coprono il sapore del legume. Risultato ricco e fudgy senza glutine.", steps:["Preriscalda il forno a 180 °C. Ungi una teglia quadrata da 20 cm.","Frulla i fagioli con l'olio e la vaniglia fino a purée liscia.","Mescola la purée con uova e tuorli sbattuti.","In altra ciotola, setaccia cacao, zucchero, bicarbonato e sale. Incorpora alla purée.","Versa in teglia. Cuoci 25–35 min finché il centro è appena tremolante.","Raffredda nella teglia, poi taglia a quadretti."] },
+  { id:203, type:"ricetta", title:"Dal Makhani – Lenticchie e Fagioli Rossi", book:"grammatica", category:"Legumi", subcategory:"Lenticchie", tags:["lenticchie","fagioli rossi","burro","panna","cipolla","aglio","zenzero","pomodoro"], ingredients:["200 g urad dal intero","100 g fagioli rossi","2 cipolle rosolate","4 spicchi aglio + 2 cm zenzero","2 cucchiai concentrato di pomodoro","1 cucchiaino peperoncino","60 g burro","100 ml panna","Sale q.b."], time:"3 h", difficulty:"Alta", portions:6, desc:"Il re dei dal indiani. Cottura lenta, sapore che ricorda la carne. Tecnica del carbone per l'aroma affumicato autentico.", steps:["Metti a bagno i legumi per una notte. Cuoci separatamente fino a morbidezza.","Soffriggi le cipolle fino a doratura profonda. Aggiungi aglio, zenzero, concentrato, peperoncino.","Unisci i legumi cotti. Aggiungi burro e panna.","Cuoci a fuoco lentissimo 1–2 ore, mescolando spesso.","Facoltativo: infumiga col carbone di legna e ghee (5 min coperchio). Servi con riso o naan."] },
+  { id:204, type:"ricetta", title:"Zuppa di Lenticchie Rosse e Carote", book:"grammatica", category:"Zuppe", subcategory:"Lenticchie", tags:["lenticchie rosse","carota","cipolla","aglio","cumino","pomodoro"], ingredients:["250 g lenticchie rosse","1 cipolla","2 carote a cubetti","1 spicchio aglio","1 cucchiaino cumino macinato","2 cucchiai passata di pomodoro","125 ml acqua calda + altro","½ cucchiaino sale"], time:"40 min", difficulty:"Media", portions:4, desc:"Zuppa impegnativa: lascia le lenticchie attaccarsi al fondo per sviluppare un sapore caramellato profondo. Il segreto è nel raschiare e ripetere.", steps:["Soffriggi cipolla e carote in burro o olio fino a morbidezza.","Aggiungi aglio tritato fino a doratura pallida.","Aggiungi cumino e passata. Cuoci 2 minuti.","Aggiungi le lenticchie sciacquate e mescola 1 minuto.","Versa 125 ml acqua calda. Porta a ebollizione lenta.","Lascia che le lenticchie si attacchino al fondo — poi raschia col cucchiaio. Ripeti per caramellare.","Quando morbide, aggiungi sale e acqua. Frulla a piacere."] },
+  { id:205, type:"ricetta", title:"Pasticcio di Fagioli Bianchi e Cavolfiore alla Senape", book:"grammatica", category:"Legumi", subcategory:"Fagioli Bianchi", tags:["fagioli bianchi","cavolfiore","porro","cipolla","senape","vino bianco","cheddar"], ingredients:["400 g cavolfiore","2 lattine 400 g fagioli di burro","1 cipolla tritata","3 porri affettati","15 g burro","4 cucchiaini farina","1 cucchiaino senape secca","1 cucchiaino coriandolo macinato","250 ml brodo vegetale","100 ml vino bianco","2 cucchiai senape a grana grossa","1 cucchiaio miele","2 cucchiai panna","50 g pangrattato + 50 g cheddar"], time:"60 min", difficulty:"Media", portions:3, desc:"Versione accelerata del leggendario pasticcio dijonnaise londinese. Cremoso, piccante, soddisfacente.", steps:["Sbollenta il cavolfiore 6 min. Scola e metti in teglia da 20 cm con cipolla e porri soffritti.","Sciogli burro, aggiungi farina, senape secca, coriandolo, sale. Mescola qualche minuto.","Aggiungi gradualmente brodo e vino. Porta a ebollizione mescolando.","Cuoci fino a crema densa. Aggiungi senape grana grossa, miele e panna.","Versa sulle verdure e fagioli. Copri con pangrattato e cheddar.","Cuoci a 180 °C per 30 min fino a doratura."] },
+  { id:206, type:"ricetta", title:"Dahi Vada – Ciambelle di Dal nello Yogurt", book:"grammatica", category:"Legumi", subcategory:"Piselli e Dal", tags:["urad dal","yogurt","semi di finocchio","cumino","zenzero","peperoncino","foglie curry","melagrana"], ingredients:["250 g urad dal bianco","½ cucchiaio semi finocchio","½ cucchiaio semi cumino","1 cucchiaio zenzero grattugiato","1 cucchiaio peperoncino","10 foglie curry","½ cucchiaino sale","500 ml yogurt","½ cucchiaio chaat masala","¼ cucchiaio peperoncino Kashmiri","Semi di melagrana e coriandolo per guarnire"], time:"4 h", difficulty:"Alta", portions:8, desc:"Uno dei piatti più ingegnosi dell'India meridionale: ciambelle di lenticchie fritte, ammollate e servite in yogurt speziato. Capolavoro di texture.", steps:["Metti a bagno il dal 3 ore. Scola e frulla con spezie, foglie curry, sale e poca acqua.","Forma ciambelle con un foro centrale.","Friggi poche alla volta fino a doratura. Scola su carta da cucina.","Metti le ciambelle fredde in acqua tiepida 15 minuti.","Sbatti yogurt con chaat masala, sale, zucchero e peperoncino Kashmiri.","Spremi le ciambelle dall'acqua. Immergi nello yogurt. Refrigera qualche ora.","Servi con semi di melagrana, coriandolo e chutney di tamarindo."] },
+  { id:207, type:"ricetta", title:"Gateaux Piments – Frittelle di Piselli Mauriziane", book:"grammatica", category:"Legumi", subcategory:"Piselli e Dal", tags:["piselli spaccati gialli","peperoncino","coriandolo","cipollotti","lievito"], ingredients:["250 g piselli gialli spaccati","1 peperoncino verde tritato fine","4 cipollotti affettati sottili","2–3 cucchiai coriandolo tritato","1 cucchiaino lievito in polvere","Sale e pepe q.b.","Olio per friggere"], time:"9 h (con ammollo)", difficulty:"Media", portions:20, desc:"Street food mauriziano croccante: frittelle di piselli spaccati piccanti, tradizionalmente servite in panino imburrato con tè.", steps:["Metti a bagno i piselli 8 ore in acqua con ¼ cucchiaino bicarbonato.","Scola, sciacqua e frulla grossolanamente per una pastella.","Mescola peperoncino, cipollotti, coriandolo, lievito e condimento.","Scalda 2–3 cm di olio in padella profonda.","Friggi palline come una noce 4–5 min girando una volta. Scola su carta."] },
+  { id:208, type:"ricetta", title:"Rasam – Brodo Speziato di Tamarindo e Pomodoro", book:"grammatica", category:"Zuppe", subcategory:"Lenticchie", tags:["tamarindo","pomodoro","lenticchie rosse","senape","cumino","pepe nero","aglio","assafetida"], ingredients:["Polpa tamarindo dim. pallina da ping-pong","125 ml acqua calda","200 g lenticchie rosse","750 ml acqua","1 cucchiaio olio","1 cucchiaino semi senape bruna","10–12 foglie curry","4 pomodori a pezzi","4 spicchi aglio","1 cucchiaino sale","½ cucchiaino curcuma","½ cucchiaino assafetida","1 cucchiaio polvere rasam","1 litro acqua"], time:"40 min", difficulty:"Media", portions:6, desc:"Brodo confortante dell'India meridionale: aspro, salato, speziato. L'equivalente vegetariano di una buona zuppa di pollo.", steps:["Immergi il tamarindo in 125 ml acqua calda 20 min. Filtra e conserva il liquido.","Cuoci le lenticchie in 750 ml acqua fino a morbidezza.","Scalda l'olio. Rosola semi di senape finché scoppiettano. Aggiungi foglie curry.","Aggiungi pomodori, aglio, sale, curcuma, assafetida e polvere rasam. Cuoci 5 min.","Aggiungi acqua tamarindo, 1 litro acqua, lenticchie e acqua di cottura.","Sobbollisci 15 min. Guarnisci con coriandolo. Servi con riso."] },
+  // RICETTE — CEREALI
+  { id:210, type:"ricetta", title:"Pane d'Orzo Estone – Odrajahu Karask", book:"grammatica", category:"Cereali", subcategory:"Orzo", tags:["orzo","farina integrale","cumino","latticello","bicarbonato","uovo"], ingredients:["180 g farina d'orzo","90 g farina integrale forte","½ cucchiaino bicarbonato","½ cucchiaino sale","1 cucchiaino zucchero","1 cucchiaino cumino macinato","1 uovo sbattuto","240 ml latticello o kefir","1 cucchiaio olio"], time:"50 min", difficulty:"Facile", portions:8, desc:"Pane rapido estone senza lievitatura: il cumino contrasta la dolcezza dell'orzo. Ideale con burro e formaggio stagionato.", steps:["Preriscalda il forno a 200 °C.","Mescola farina d'orzo, farina integrale, bicarbonato, sale, zucchero e cumino.","Aggiungi uovo, latticello e olio. Mescola fino a impasto.","Trasferisci in teglia da 450 g. Inforna 30–40 min. Raffredda prima di tagliare."] },
+  { id:211, type:"ricetta", title:"Polpettine di Grano Saraceno e Patata Dolce", book:"grammatica", category:"Cereali", subcategory:"Grano Saraceno", tags:["grano saraceno","patata dolce","cipolla rossa","avena","cumino","uovo"], ingredients:["75 g semole di grano saraceno","400 ml acqua bollente","½ cucchiaino sale","1 patata dolce al forno raffreddata","½ cipolla rossa piccola tritata fine","2 cucchiai avena","1 cucchiaino cipolla in polvere","1 cucchiaino polvere di rasam","1 tuorlo","Farina di grano saraceno per infarinare"], time:"45 min", difficulty:"Media", portions:4, desc:"Polpettine vegetali con il sapore terroso del grano saraceno e la dolcezza della patata dolce. Versatili come hamburger o finger food.", steps:["Tosta le semole in casseruola a fuoco medio 5 min, mescolando.","Aggiungi 400 ml acqua bollente e sale. Cuoci a fuoco lento 12–15 min. Lascia raffreddare.","Mescola polpa di patata dolce con cipolla, avena, spezie e sale.","Aggiungi il grano saraceno freddo e il tuorlo. Combina bene.","Forma 4 polpettine da 10 cm. Infarina entrambi i lati.","Friggi in olio a fuoco medio, girando una volta, fino a doratura."] },
+  { id:212, type:"ricetta", title:"Granola Stile Anzac – Avena e Cocco", book:"grammatica", category:"Cereali", subcategory:"Avena", tags:["avena","cocco essiccato","semi di girasole","burro","zucchero di canna","bicarbonato"], ingredients:["100 g burro non salato","125 g avena","125 g cocco essiccato","125 g semi di girasole","50 g zucchero di canna chiaro","Bicarbonato e sale q.b."], time:"25 min", difficulty:"Facile", portions:8, desc:"Granola ispirata al biscotto Anzac: avena e cocco tostati sviluppano una nota di frutta secca straordinariamente profumata.", steps:["Preriscalda il forno a 160 °C.","Sciogli il burro a fuoco basso.","Mescola avena, cocco, semi di girasole, zucchero, bicarbonato e sale.","Versa il burro e mescola bene. Stendi su teglia unta.","Cuoci 10–15 min a seconda della doratura desiderata.","Lascia raffreddare, spezza e conserva fino a 1 mese."] },
+  { id:213, type:"ricetta", title:"Muesli Bircher – Avena e Mela", book:"grammatica", category:"Cereali", subcategory:"Avena", tags:["avena","mela","limone","miele","latte","mandorle"], ingredients:["1 cucchiaio avena","3 cucchiai acqua","1 mela grande","Succo di limone","1 cucchiaio latte cremoso","1 cucchiaino miele","1 cucchiaio mandorle o nocciole tritate"], time:"8 h (con riposo)", difficulty:"Facile", portions:1, desc:"La ricetta originale di Bircher-Brenner, che nutriva Thomas Mann e Hermann Hesse. Semplice, equilibrata, straordinariamente saporita.", steps:["La sera: metti a bagno l'avena in 3 cucchiai di acqua.","Al mattino: grattugia la mela intera con buccia. Aggiungi subito succo di limone.","Mescola latte e miele nell'avena. Incorpora la mela grattugiata.","Completa con le noci tritate. Consuma subito."] },
+  { id:214, type:"ricetta", title:"Avena Colombiana – Bevanda Fredda alla Cannella", book:"grammatica", category:"Bevande", subcategory:"Avena", tags:["avena","latte","cannella","chiodo di garofano","zucchero di canna"], ingredients:["500 ml latte","150 ml acqua","1 stecca cannella","1 chiodo di garofano","1 cucchiaio colmo zucchero di canna"], time:"30 min + raffreddamento", difficulty:"Facile", portions:2, desc:"Bevanda cremosa colombiana: avena cotta con latte e cannella, frullata e raffreddata. Ha il sapore di un frullato di banana matura e speziata.", steps:["Scalda cannella e chiodo di garofano in pentolino 30 sec.","Aggiungi latte, acqua e zucchero. Porta a ebollizione.","Sobbollisci 15 min mescolando. Togli dal fuoco e lascia raffreddare.","Rimuovi cannella e chiodo. Frulla fino a composto omogeneo. Refrigera."] },
+  // RICETTE — VERDURE
+  { id:220, type:"ricetta", title:"Melanzane al Cioccolato alla Sorrentina", book:"grammatica", category:"Verdure", subcategory:"Melanzane", tags:["melanzana","cioccolato fondente","panna","scorze candite","pinoli","uvetta","rum"], ingredients:["12 fette melanzana da 1 cm","Farina e uova per impanare","Olio per friggere","150 ml panna doppia","100 g cioccolato fondente 70%","Scorze candite, pinoli tostati, uvetta al rum"], time:"90 min", difficulty:"Alta", portions:4, desc:"Dessert sorrentino sorprendente: fette di melanzana fritte stratificate con salsa al cioccolato fondente. Incrocio tra crêpe alla Nutella e torta senza cottura.", steps:["Sala le fette di melanzana. Lascia in scolapasta 1 ora. Sciacqua, strizza e asciuga.","Infarina, immergi nell'uovo sbattuto. Friggi in olio a 2,5 cm fino a dorate e tenere.","Porta la panna a ebollizione, togli dal fuoco. Aggiungi il cioccolato spezzettato. Mescola fino a lucido.","Dividi le melanzane in 4 gruppi da 3. Stratifica con la salsa.","Spalma il resto sui lati. Cospargi con scorze candite, pinoli e uvetta al rum."] },
+  { id:221, type:"ricetta", title:"Cavolfiore in Salsa di Melagrana e Noci – Fesenjan", book:"grammatica", category:"Verdure", subcategory:"Cavolfiore", tags:["cavolfiore","melagrana","noci","cannella","zafferano","cipolla","miele"], ingredients:["1–2 cavolfiori grandi","Olio vegetale + cumino + sale","1 cipolla a dadini","½ cucchiaino cannella","Pizzico zafferano","250 g noci macinate tostate","500 ml succo di melagrana","1 cucchiaio melassa di melagrana","1 cucchiaio miele","½ cucchiaino sale"], time:"50 min", difficulty:"Media", portions:4, desc:"Versione vegana del fesenjan iraniano. Il cavolfiore arrostito regge perfettamente la salsa agrodolce di melagrana e noci.", steps:["Preriscalda il forno a 200 °C. Taglia il cavolfiore in fioretti.","Condisci con olio, cumino e sale. Arrostisci 25 min finché carbonizzato.","Soffriggi la cipolla. Aggiungi cannella e zafferano. Cuoci 1 min.","Aggiungi noci, succo melagrana, melassa, miele e sale. Porta a ebollizione.","Abbassa a fuoco lento. Cuoci 15 min mescolando.","Versa i fioretti nella salsa. Servi con riso basmati."] },
+  { id:222, type:"ricetta", title:"Kal Kabab – Crema di Melanzane e Melagrana", book:"grammatica", category:"Verdure", subcategory:"Melanzane", tags:["melanzana","melagrana","noci","aglio","menta secca"], ingredients:["2 melanzane medie","50 g noci","1 spicchio aglio","1 cucchiaio melassa di melagrana","Qualche pizzico menta secca","Sale q.b."], time:"30 min", difficulty:"Facile", portions:4, desc:"Versione iraniana del baba ghanoush, più fruttata e acre. Annerire le melanzane sulla fiamma per il sapore affumicato autentico.", steps:["Annerisci le melanzane intere sulla fiamma del fornello, girandole con pinze.","Lascia raffreddare, raschia la polpa scartando la buccia bruciata.","Frulla con noci, aglio, melassa di melagrana, menta secca e sale.","Servi come meze con pane pitta o lavash."] },
+  { id:223, type:"ricetta", title:"Rape Glassate al Miele", book:"grammatica", category:"Verdure", subcategory:"Radici", tags:["rapa","miele","burro","olio d'oliva","salsa di pesce"], ingredients:["500 g piccole rape quarti","1 cucchiaio olio d'oliva","2 cucchiai burro fuso","1 cucchiaio miele","½ cucchiaino sale","1 cucchiaio salsa di pesce (o soia)"], time:"35 min", difficulty:"Facile", portions:4, desc:"Il miele bilancia l'amarezza delle rape con note floreali. La salsa di pesce aggiunge umami senza essere riconoscibile.", steps:["Preriscalda il forno a 200 °C.","Metti i quarti di rapa in teglia con olio, burro fuso, miele e sale.","Arrostisci 20–25 min. Aggiungi salsa di pesce.","Rimetti in forno altri 10 min. Servi come contorno."] },
+  { id:224, type:"ricetta", title:"Tacos di Patate Dolci e Lime", book:"grammatica", category:"Verdure", subcategory:"Patate e Tuberi", tags:["patata dolce","lime","feta","cipolla rossa","riso integrale","coriandolo"], ingredients:["Tortillas di mais","Spicchi patata dolce arrostiti","Cubetti feta","Cipolla rossa affettata","Riso integrale cotto","1–2 cucchiai crème fraîche","Scorza e succo di 1 lime","Pizzico aglio crudo","Foglie coriandolo"], time:"40 min", difficulty:"Facile", portions:2, desc:"Taco vegetale completo con crema al lime che fa da collante. Semplice, colorato, soddisfacente.", steps:["Arrosta spicchi di patata dolce a 200 °C per 25–30 min.","Mescola crème fraîche con scorza di lime, succo di lime, aglio e sale.","Scalda le tortillas. Impila patata dolce, feta, cipolla rossa e riso.","Distribuisci la crema al lime. Guarnisci con coriandolo."] },
+  // RICETTE — SALSE E CONDIMENTI
+  { id:230, type:"ricetta", title:"Condimento Miso, Aglio e Tahina", book:"grammatica", category:"Salse e Condimenti", subcategory:"Salse Umami", tags:["miso","aglio","zenzero","limone","tahina","miele"], ingredients:["2 cucchiaini miso rosso","2 spicchi aglio schiacciati","2 cucchiaini zenzero grattugiato","1 cucchiaio succo di limone","75 ml tahina","1 cucchiaino miele","Acqua q.b."], time:"5 min", difficulty:"Facile", portions:4, desc:"Condimento ricchissimo per foglie dure, verdure arrostite o buddha bowl. Umami profondo, cremoso, aromatico.", steps:["Mescola tutti gli ingredienti.","Aggiungi acqua fino a consistenza cremosa e versabile.","Assaggia e regola. Conserva in frigorifero fino a 5 giorni."] },
+  { id:231, type:"ricetta", title:"Neri Miso – Salsa Miso e Miele", book:"grammatica", category:"Salse e Condimenti", subcategory:"Salse Umami", tags:["miso","miele","sake","mirin"], ingredients:["5 cucchiai miso rosso o bianco","2 cucchiai miele","1 cucchiaio sake o acqua","2 cucchiai mirin (facoltativo)"], time:"5 min", difficulty:"Facile", portions:6, desc:"Salsa giapponese agrodolce fondamentale: per glassare verdure, pesce, tofu o come intingolo per noci e semi.", steps:["Metti tutti gli ingredienti in un pentolino.","Fai sobbollire a fuoco lento 2 min, mescolando continuamente.","Il composto deve essere denso ma colabile. Conserva in frigorifero settimane."] },
+  { id:232, type:"ricetta", title:"Salsa di Mirtilli Rossi e Arancia", book:"grammatica", category:"Salse e Condimenti", subcategory:"Salse ai Frutti", tags:["mirtillo rosso","arancia","zucchero","cannella"], ingredients:["450 g mirtilli rossi","Scorza di 1 arancia","100 ml succo d'arancia","75 g zucchero","Cannella e Porto facoltativi"], time:"20 min", difficulty:"Facile", portions:8, desc:"La salsa di Natale britannica per eccellenza. 10 minuti, risultato straordinario. Perfetta con tacchino, prosciutto o yogurt.", steps:["Metti i mirtilli in casseruola con scorza e succo d'arancia, zucchero (e cannella).","Porta a ebollizione e sobbollisci finché la maggior parte dei frutti scoppia.","Lascia raffreddare. Regola la dolcezza. Aggiungi Porto a piacere."] },
+  { id:233, type:"ricetta", title:"Chutney Tamarindo e Datteri", book:"grammatica", category:"Salse e Condimenti", subcategory:"Chutney e Sottaceti", tags:["tamarindo","datteri","jaggery","zenzero","cumino","coriandolo","peperoncino"], ingredients:["50 g polpa tamarindo","250 ml acqua calda","50 g datteri denocciolati","50 g jaggery o zucchero di canna","½ cucchiaino zenzero grattugiato","¼ cucchiaino cumino macinato","¼ cucchiaino coriandolo macinato","Pizzico peperoncino","Sale q.b."], time:"30 min", difficulty:"Facile", portions:10, desc:"Chutney fondamentale per samosa, pakora e fritti indiani. Agrodolce, leggermente piccante.", steps:["Metti a bagno il tamarindo in 250 ml acqua calda 20 min.","Filtra i semi e le bacche.","Frulla il liquido con datteri e tutti gli altri ingredienti.","Sobbollisci fino allo spessore desiderato. Conserva in frigorifero 1 settimana."] },
+  { id:234, type:"ricetta", title:"Condimento Pomodoro e Miso", book:"grammatica", category:"Salse e Condimenti", subcategory:"Salse Umami", tags:["pomodoro","miso rosso","aceto di riso","olio di colza"], ingredients:["1 cucchiaio colmo miso rosso","2 cucchiai aceto di riso","Pizzico di sale","3 cucchiai olio di colza","Pomodori da taglio"], time:"5 min + marinitura", difficulty:"Facile", portions:4, desc:"Il miso riscatta anche i pomodori mediocri. Lascia marinare le fette qualche ora per esaltare i sapori.", steps:["Sciogli il miso nell'aceto di riso con un pizzico di sale.","Incorpora l'olio di colza emulsionando.","Immergi i pomodori a fette nel condimento. Lascia marinare qualche ora."] },
+  { id:235, type:"ricetta", title:"Composta di Uva Spina e Alloro", book:"grammatica", category:"Salse e Condimenti", subcategory:"Composte e Conserve", tags:["uva spina","alloro","zucchero"], ingredients:["500 g uva spina","2 foglie di alloro","150 g zucchero","Spruzzata d'acqua"], time:"25 min", difficulty:"Facile", portions:6, desc:"L'alloro amplifica la nota erbacea dell'uva spina. Ottima con pesce oleoso, panna cotta o crumble.", steps:["Taglia l'uva spina a metà. Metti in tegame con acqua, alloro e zucchero.","Sciogli lo zucchero a fuoco basso, poi alza la fiamma.","Sobbollisci coperto 10–15 min. Rimuovi le foglie dopo massimo 1 ora."] },
+  { id:236, type:"ricetta", title:"Melassa di Melagrana Fatta in Casa", book:"grammatica", category:"Salse e Condimenti", subcategory:"Composte e Conserve", tags:["melagrana","zucchero","limone"], ingredients:["500 ml succo di melagrana","100 g zucchero","1 cucchiaino succo di limone"], time:"45 min", difficulty:"Facile", portions:12, desc:"Uno degli ingredienti più versatili della cucina mediorientale. Si conserva mesi in frigorifero. Agrodolce, intensa, su gelato, carne o verdure.", steps:["Metti succo melagrana, zucchero e limone in pentolino.","Porta a ebollizione mescolando per sciogliere lo zucchero.","Sobbollisci mescolando spesso finché si riduce a 1/4 del volume (30–40 min).","Lascia raffreddare. Conserva in bottiglia sterilizzata."] },
+  // RICETTE — DOLCI E DESSERT
+  { id:240, type:"ricetta", title:"Panna Cotta di Datteri e Yogurt", book:"grammatica", category:"Dolci e Dessert", subcategory:"Budini e Creme", tags:["datteri","yogurt","panna","latte","gelatina","zucchero"], ingredients:["200 ml panna doppia","1 cucchiaio zucchero","3 foglie gelatina ammollate e strizzate","200 ml yogurt greco","150 ml latte intero","2 cucchiai sciroppo di datteri"], time:"4 h (raffreddamento)", difficulty:"Facile", portions:4, desc:"Panna cotta con la profondità del dattero e la nota fresca dello yogurt. Meno dolce di una classica, più complessa.", steps:["Scalda la panna con lo zucchero fino a sfiorare l'ebollizione.","Sciogli la gelatina nella panna calda.","Mescola yogurt, latte e sciroppo di datteri. Incorpora gradualmente la panna calda.","Filtra e dividi tra 4 stampi. Refrigera almeno 4 ore."] },
+  { id:241, type:"ricetta", title:"Torta di Pistacchio e Yogurt", book:"grammatica", category:"Dolci e Dessert", subcategory:"Torte", tags:["pistacchio","yogurt","semolino","burro","zucchero","lievito"], ingredients:["100 g burro non salato","100 g zucchero semolato dorato","225 g semolino","100 g pistacchi macinati","2 cucchiaini lievito in polvere","Pizzico di sale","175 g yogurt greco","Pistacchi interi per decorare","Per sciroppo: 150 g zucchero + 75 ml acqua + limone"], time:"60 min", difficulty:"Media", portions:16, desc:"Torta umida ispirata al baklava. Il sapore dello yogurt emerge il giorno dopo — migliore il giorno seguente la preparazione.", steps:["Preriscalda il forno a 160 °C. Imburra teglia quadrata da 20 cm.","Lavora a crema burro e zucchero fino a pallido e fluido.","Mescola semolino, pistacchi macinati, lievito, sale e yogurt.","Versa in teglia. Traccia griglia 4×4 con un coltello. Inserisci 1 pistacchio in ogni quadrato.","Inforna 35–40 min. Controlla con stecchino.","Prepara lo sciroppo: sciogli zucchero in acqua calda, sobbollisci 5 min.","Sforna. Taglia lungo la griglia. Spennella lo sciroppo. Lascia raffreddare completamente."] },
+  { id:242, type:"ricetta", title:"Flapjack allo Zenzero", book:"grammatica", category:"Dolci e Dessert", subcategory:"Biscotti e Frollini", tags:["avena","zenzero","burro","sciroppo d'oro","zucchero di canna","spezie miste"], ingredients:["150 g avena","Pizzico di sale e bicarbonato","2 cucchiaini zenzero macinato","1 cucchiaino spezie miste","75 g burro non salato","50 g sciroppo d'oro","50 g zucchero di canna chiaro","4 cucchiai zenzero candito tritato"], time:"35 min + 24 h riposo", difficulty:"Facile", portions:12, desc:"Un pasticcio sgangherato di avena con gemme di zenzero candito. Il riposo di 24 ore trasforma la consistenza — risultato ideale.", steps:["Preriscalda il forno a 160 °C. Mescola avena, sale, bicarbonato e spezie.","Scalda burro, sciroppo d'oro e zucchero fino a scioglimento.","Incorpora l'avena e lo zenzero candito.","Pressa in teglia quadrata da 15 cm foderata. Cuoci 20 min.","Dopo 10 min dall'uscita dal forno, taglia a fette. Copri e lascia indurire 24 ore."] },
+  { id:243, type:"ricetta", title:"Biscotti Sablé Sesamo e Vaniglia", book:"grammatica", category:"Dolci e Dessert", subcategory:"Biscotti e Frollini", tags:["sesamo","tahina","vaniglia","farina","burro","zucchero"], ingredients:["60 g zucchero semolato","60 g burro morbido non salato","60 g tahina","120 g farina normale","1 cucchiaino estratto di vaniglia","3 cucchiai semi di sesamo"], time:"55 min", difficulty:"Media", portions:16, desc:"La tahina dà a questi biscotti una consistenza frolla perfetta. Sesamo tostato e vaniglia: abbinamento inaspettatamente elegante.", steps:["Lavora a crema zucchero, burro e tahina.","Incorpora gradualmente la farina. Aggiungi vaniglia a metà.","Forma un impasto. Avvolgi e refrigera 30 min.","Stendi a 5 mm. Cospargi di semi di sesamo e continua a stendere fino a 3–4 mm.","Ritaglia biscotti rotondi da 6–8 cm. Cuoci a 160 °C per 12–15 min."] },
+  { id:244, type:"ricetta", title:"Pan di Zenzero Forte alla Segale", book:"grammatica", category:"Dolci e Dessert", subcategory:"Biscotti e Frollini", tags:["segale","zenzero","spezie miste","melassa","bicarbonato","pepe di Cayenna"], ingredients:["250 g farina di segale media","2 cucchiai zenzero macinato","2 cucchiai spezie miste","1 cucchiaio bicarbonato","½ cucchiaino sale","⅛ noce moscata grattugiata","Pizzico pepe di Cayenna","150 g zucchero di canna chiaro","125 ml olio vegetale","1 uovo","2 cucchiai melassa"], time:"30 min", difficulty:"Facile", portions:24, desc:"Pan di zenzero con carattere: la segale aggiunge note rustiche di cereale, il pepe di Cayenna un calore che regge alla grande.", steps:["Preriscalda il forno a 180 °C. Mescola tutti gli ingredienti secchi.","Sbatti zucchero, olio, uovo e melassa. Incorpora agli ingredienti secchi.","Forma palline grandi come una noce. Disponi su teglia distanziandole.","Cuoci 12–15 min. Si allargheranno in forno."] },
+  { id:245, type:"ricetta", title:"Ranginak – Dolce Persiano di Datteri e Pistacchi", book:"grammatica", category:"Dolci e Dessert", subcategory:"Dolci Mediorientali", tags:["datteri","pistacchi","mandorle","farina di semola","burro","zucchero"], ingredients:["14 datteri Deglet Nour o Medjool","50 g mandorle + 50 g pistacchi tostati","Pizzico di sale","50 g zucchero + 75 ml acqua (sciroppo)","75 g burro","125 g farina di semola"], time:"45 min + riposo", difficulty:"Media", portions:14, desc:"Dolce persiano della festa: datteri farciti di frutta secca pressati in strati di halva. Concentrato di dolcezza e texture contrastanti.", steps:["Tosta mandorle e pistacchi, macina grossolanamente con pizzico di sale.","Farcisci i datteri con la frutta secca macinata (tieni 2 cucchiai per decorare).","Sciroppo: sciogli zucchero in 75 ml acqua bollente.","Halva: sciogli burro in padella, aggiungi semola. Cuoci mescolando fino a doratura. Incorpora lo sciroppo.","Stendi metà dell'halva sul fondo di stampo foderato. Disponi i datteri. Copri con il resto dell'halva.","Pressa, copri con peso e lascia riposare qualche ora. Decora con frutta secca e taglia a quadratini."] },
+  { id:246, type:"ricetta", title:"Crema al Caffè e Sciroppo d'Acero", book:"grammatica", category:"Dolci e Dessert", subcategory:"Budini e Creme", tags:["caffè","sciroppo d'acero","uova","latte","zucchero"], ingredients:["250 ml latte intero","1 cucchiaio caffè in granuli","2 uova","2 cucchiai zucchero semolato","Sciroppo d'acero scuro per servire"], time:"40 min + 2 h", difficulty:"Media", portions:2, desc:"Una crème caramel dove il caramello è sostituito dallo sciroppo d'acero: più ricco, meno banale. Caffè e sciroppo d'acero condividono note di fudge.", steps:["Scalda il latte e scioglievi il caffè in granuli.","Sbatti uova con zucchero. Incorpora gradualmente il caffellatte. Filtra in 2 pirottini.","Metti in teglia con acqua calda fino a metà altezza. Copri con alluminio.","Cuoci in forno a 150 °C per 25 min, fino a appena tremolante. Raffredda e refrigera.","Capovolgi sul piattino. Versa sciroppo d'acero scuro."] },
+  /* ══════════════════════════════════════════════════════════
+   * LIBRI PRECEDENTI (Escoffier, Artusi, Robuchon, Appunti)
+   * ══════════════════════════════════════════════════════════ */
+  { id:1, type:"ricetta", title:"Cacio e Pepe", book:"appunti", category:"Primi", subcategory:"Pasta", tags:["pasta","pepe","cacio"], ingredients:["320 g spaghetti","200 g Pecorino Romano DOP","2 cucchiaini pepe nero"], time:"20 min", difficulty:"Media", desc:"La versione romana più pura: tre ingredienti, tecnica impeccabile. La cremosità nasce dall'amido della pasta mantecata fuori dal fuoco.", steps:["Cuoci la pasta in poca acqua salata.","Tosta il pepe in padella a secco finché profumato.","Grattugia finissimo il pecorino e scioglilo con l'acqua di cottura fino a crema.","Scola al dente, manteca fuori fuoco con la crema di formaggio e pepe."], portions:4 },
+  { id:2, type:"ricetta", title:"Bouillabaisse Marsigliese", book:"escoffier", category:"Zuppe", subcategory:"Pesce", tags:["pesce","pomodoro","aglio","zafferano","vino"], ingredients:["1 kg pesce misto (scorfano, gallinella)","400 g cozze","4 pomodori maturi","1 bustina zafferano","1 bulbo finocchio","4 spicchi aglio","200 ml vino bianco","Baguette e rouille q.b."], time:"90 min", difficulty:"Alta", desc:"La zuppa di pesce marsigliese codificata da Escoffier: brodo saporitissimo, pesci di diversa consistenza e rouille sulla baguette tostata.", steps:["Prepara il fumetto con le teste e le lische dei pesci, aglio e finocchio.","Soffrigi cipolla, finocchio e aglio in olio abbondante, aggiungi pomodori e cuoci 10 min.","Bagna col vino bianco, unisci il fumetto e lo zafferano, porta a ebollizione vigorosa.","Aggiungi i pesci per ordine di consistenza (prima i più duri, poi i teneri).","Servi con baguette tostata e rouille a parte."], portions:6 },
+  { id:3, type:"ricetta", title:"Risotto alla Milanese", book:"artusi", category:"Primi", subcategory:"Riso", tags:["riso","brodo","burro","vino","zafferano"], ingredients:["360 g riso Carnaroli","1 bustina zafferano","1 l brodo di carne caldo","80 g burro","1 cipolla piccola","100 ml vino bianco secco","80 g Parmigiano Reggiano"], time:"35 min", difficulty:"Media", desc:"Artusi ne fu entusiasta: il mantecato finale col burro freddo è il gesto che trasforma un semplice riso in un piatto d'autore. Il giallo dello zafferano è identità milanese.", steps:["Soffriggi la cipolla tritata con metà del burro a fuoco dolce, senza colorire.","Tosta il riso a secco finché i chicchi diventano traslucidi.","Sfuma col vino bianco e lascia evaporare.","Aggiungi il brodo caldo mestolo per mestolo.","A 3 minuti dalla fine, sciogli lo zafferano in poco brodo e uniscilo.","Manteca fuori dal fuoco col burro freddo e il Parmigiano. Riposa 2 minuti."], portions:4 },
+  { id:4, type:"ricetta", title:"Poulet Rôti", book:"robuchon", category:"Secondi", subcategory:"Pollame", tags:["pollo","burro","timo","aglio"], ingredients:["1 pollo ruspante (1,4 kg)","60 g burro pomata","4 rametti timo fresco","4 spicchi aglio in camicia","Sale grosso, pepe nero"], time:"75 min", difficulty:"Facile", desc:"Il pollo arrosto più famoso di Francia. Robuchon insiste: la qualità della materia prima è sopra ogni tecnica. Pelle croccante, carne umida, profumo di burro e timo.", steps:["Asciuga il pollo, lascialo a temperatura ambiente 30 min.","Metti timo e aglio nella cavità. Lega le cosce.","Massaggia la pelle con burro pomata, sala abbondantemente.","Cuoci a 200 °C per 55 min, gira a metà cottura.","Riposa su tagliere inclinato 10 min prima di tagliare."], portions:4 },
+  { id:5, type:"ricetta", title:"Frittata alle Erbe", book:"appunti", category:"Uova", subcategory:"Uova", tags:["uova","erbe","cipolla"], ingredients:["6 uova","1 mazzetto erbe miste (prezzemolo, erba cipollina, maggiorana)","½ cipolla","Sale, pepe"], time:"15 min", difficulty:"Facile", desc:"Veloce, nutriente, profumata. Uno dei piatti più versatili della cucina italiana.", steps:["Sbatti le uova con le erbe tritate finemente, sale e pepe.","Scalda olio in padella antiaderente, soffriggi la cipolla.","Versa le uova, abbassa il fuoco, copri e cuoci 3 min.","Gira con il coperchio e finisci 1 min."], portions:3 },
+  { id:6, type:"ricetta", title:"Porcini al Tegame", book:"artusi", category:"Verdure", subcategory:"Funghi", tags:["funghi","aglio","prezzemolo","limone"], ingredients:["600 g funghi porcini freschi","2 spicchi aglio","Prezzemolo fresco","Succo di ½ limone","Olio EVO, sale"], time:"20 min", difficulty:"Facile", desc:"Artusi amava i porcini al naturale. Una cottura veloce su piastra caldissima preserva il profumo del bosco.", steps:["Pulisci i porcini con panno umido, non lavarli mai.","Taglia a fette spesse 1 cm e grigliali su piastra rovente senza olio.","Trasferisci in padella con olio e aglio schiacciato, 2 min a fuoco vivo.","Finisci con prezzemolo tritato e qualche goccia di limone. Servi subito."], portions:4 },
+  /* ── MANUALI ────────────────────────────────────────── */
+  { id:301, type:"manuale", title:"Il Miso – Varietà, Carattere e Usi", book:"grammatica", category:"Fermentati e Umami", subcategory:"Miso", tags:["miso","fermentazione","umami","koji","soia"], desc:"Il miso è la colonna vertebrale della cucina umami giapponese. Capire le varietà è fondamentale per usarlo correttamente.", sections:[{heading:"Cos'è il miso",body:"Pasta fermentata di soia con koji (coltura batterica). Il kome miso (di riso) è il più diffuso. Il mugi miso usa orzo. L'Hatcho miso è solo soia, senza cereali: il più intenso."},{heading:"Varietà per colore e sapore",body:"Più chiaro = più dolce e leggero (shiro/bianco, saikyo). Più scuro = più salato e complesso (aka/rosso, hatcho). Il genmai miso usa riso integrale: sapore più nocciolato."},{heading:"Come usarlo in cucina",body:"Non far mai bollire il miso: perde i probiotici e si smussa il sapore. Sciogli sempre in un mestolo di brodo caldo prima di aggiungerlo alla pentola. Usa come base per condimenti, glasse, marinature e zuppe."},{heading:"Abbinamenti chiave",body:"Aglio e zenzero (amplificano). Miele (equilibrio agrodolce = neri miso). Sesamo e tahina (grassezza vettore del sapore). Pomodoro (simile struttura umami). Vaniglia in crema pasticciera (butterscotch naturale)."}]},
+  { id:302, type:"manuale", title:"I Cereali Integrali – Carattere e Cottura", book:"grammatica", category:"Cereali", subcategory:"Tecnica dei Cereali", tags:["riso integrale","segale","orzo","avena","grano saraceno"], desc:"Guida pratica ai cereali integrali: ogni varietà ha un carattere proprio che determina come usarla.", sections:[{heading:"Riso integrale",body:"Conserva crusca e germe: sapore di nocciola intenso, cottura più lunga (40–50 min). Il riso rosso (Camargue) ha note fruttate. Il riso nero (Venere) profuma di pane sfornato. Non fare mai risotto: usa basmati integrale per pilaf."},{heading:"Orzo",body:"Ricco e terroso, leggermente dolce. Orzo perlato: più morbido, cottura rapida. L'orzotto è la versione del risotto all'orzo, più terroso. Il malto d'orzo è la base di birra, whisky e Ovomaltina."},{heading:"Segale",body:"Carattere forte: dolce-acida, selvaggia. La farina scura è povera di glutine: pane denso. Il 5–10% in sostituzione del grano migliora il sapore. Abbinamenti forti: cioccolato, zenzero, frutta acida, carni stagionate."},{heading:"Avena",body:"Saporita e accogliente. Avena rotolata per porridge e biscotti. L'Atholl Brose: avena ammollata in acqua, miele e whisky — bevanda tradizionale scozzese."},{heading:"Grano saraceno",body:"Non è grano, è il seme di una pianta del rabarbaro. Tostato (kasha) sviluppa note erbacee e di malto. Senza glutine. Per blinis, galettes bretoni, soba giapponesi. Si abbina perfettamente a funghi, uova e frutti di mare."}]},
+  { id:303, type:"manuale", title:"I Legumi – Ammollo, Cottura e Carattere", book:"grammatica", category:"Legumi", subcategory:"Tecnica dei Legumi", tags:["fagioli","lenticchie","ceci","piselli","legumi","cottura","ammollo"], desc:"Guida tecnica ai legumi: ogni tipo richiede un approccio diverso. Capire le differenze è la base della cucina vegetale.", sections:[{heading:"Ammollo",body:"I legumi secchi (tranne lenticchie e piselli spaccati) vanno messi a bagno 8–12 ore. Getta l'acqua di ammollo: contiene gli oligosaccaridi responsabili dei gas. Non salare l'acqua di ammollo."},{heading:"Cottura",body:"Porta a ebollizione per 10 min per eliminare le lectine tossiche, poi riduci a sobbollire. Non salare all'inizio: la buccia si indurisce. Aggiungi sale solo quando i fagioli sono quasi morbidi. Il soffritto aromatico con alloro, aglio e carota nell'acqua di cottura migliora profondamente il risultato."},{heading:"Fagioli Neri",body:"Sapore denso, note di terra e caffè. Ottimi con agrumi (arancia, lime), cumino, cacao. Il loro brodo di cottura è così saporito che va conservato."},{heading:"Fagioli Bianchi",body:"Cremosi e delicati, si sciolgono col calore: perfetti per zuppe e purè. L'aglio è il loro partner naturale (fagioli all'uccelletto). La frullatura dell'acqua di cottura dà una base spumosa stile cappuccino di fagioli."},{heading:"Lenticchie – Varietà",body:"Rosse: si sfaldano, per zuppe e dal. Puy/Beluga: mantengono la forma, per insalate. Marroni: versatili. Urad dal: grano nero, base del dal makhani. L'acido (pomodoro, tamarindo, limone) si abbina quasi obbligatoriamente."}]},
+  { id:304, type:"manuale", title:"L'Acidità in Cucina – Tamarindo, Limone, Acetosella", book:"grammatica", category:"Tecniche Trasversali", subcategory:"Acidi e Bilanciamento", tags:["tamarindo","limone","acetosella","acido","bilanciamento","agrodolce"], desc:"L'acidità è uno degli strumenti più potenti in cucina. Capire come usare diversi acidi cambia radicalmente il risultato.", sections:[{heading:"Il Tamarindo",body:"Polpa da sciogliere in acqua calda 20 min, poi filtrare. Acidità complessa: frutta secca, spezie, legno. Sostituibile con uguale peso di succo di lime + zucchero di canna. Si usa nel rasam, nel pad thai, nei chutney. Non bollire la purea: si addensa troppo."},{heading:"Il Limone e il Lime",body:"Il limone porta acidità luminosa + aroma floreale. Il lime ha più asprezza secca. Scorza vs. succo: la scorza porta oli essenziali; il succo solo acidità. Aggiungi il succo fuori dal fuoco per non perdere la fragranza."},{heading:"L'Acetosella",body:"Erba acida con sapore di limone erbaceo. Aggiunta cruda alla fine: mantiene verde e freschezza. Cotta nel burro: salsa verde per pesce e uova. Attenzione: il calore la rende grigia — aggiungi all'ultimo momento."},{heading:"Come bilanciare l'acidità",body:"Acido + grasso = emolliente. Acido + dolce = agrodolce. Acido + umami = profondità. Un pizzico di sale riduce la percezione dell'acido. Assaggia sempre l'acido alla fine della cottura."}]},
+  { id:305, type:"manuale", title:"La Filosofia degli Abbinamenti di Sapore", book:"grammatica", category:"Tecniche Trasversali", subcategory:"Teoria del Sapore", tags:["abbinamento","sapore","aroma","umami","dolce","acido","amaro"], desc:"Il metodo Segnit: come la Grammatica dei Sapori studia gli abbinamenti e perché certi ingredienti si attraggono.", sections:[{heading:"Sapore vs. Gusto",body:"Il gusto è solo ciò che sentiamo sulla lingua: dolce, salato, acido, amaro, umami. Il sapore coinvolge principalmente l'olfatto. Tappandosi il naso non si può riconoscere un ingrediente specifico. La complessità aromatica è ciò che distingue un piatto memorabile da uno banale."},{heading:"Come nascono gli abbinamenti",body:"Gli ingredienti si abbinano quando condividono molecole aromatiche, o quando le loro differenze si compensano. Miso e tamarindo: entrambi acidi, fermentati, umami. Cioccolato e segale: la segale ha già note di cacao nel profilo aromatico."},{heading:"Le Famiglie di Sapore",body:"Segnit organizza i sapori in famiglie: Caramello tostato (miso, caffè, cioccolato, orzo). Legumi. Di fiori e prato (sambuco, miele, frutta estiva). Fruttati aciduli (limone, lime, yuzu). Crucifere (cavolfiore, verza, rapa). Ogni famiglia si connette alla successiva in uno spettro continuo."},{heading:"Usare il libro nella pratica",body:"Consulta l'indice per un ingrediente che hai. Scegli un abbinamento che ti incuriosisce. Prova la mini-ricetta o crea la tua combinazione. Il metodo è sensoriale e soggettivo: l'abbinamento più lontano è spesso il più interessante."}]},
+  { id:306, type:"manuale", title:"Cucina Vegetale – Tecniche per Dare Profondità", book:"grammatica", category:"Tecniche Trasversali", subcategory:"Cucina Vegetale", tags:["vegetale","umami","arrostire","fermentare","caramellare","affumicare"], desc:"Senza carne, la profondità si costruisce con tecnica. I metodi per ottenere piatti vegetali ricchi e soddisfacenti.", sections:[{heading:"Arrostire a temperatura alta",body:"Il processo di Maillard sviluppa centinaia di composti aromatici. Verdure a pezzi grandi, in teglia, 200–220 °C, senza sovrapporre. Il cavolfiore carbonizzato, le cipolle dorate, il pomodoro arrostito: profondità impossibile con la bollitura. Non girare troppo: lascia che si formi la crosta."},{heading:"Caramellare le cipolle (il vero soffritto)",body:"Minimo 25–30 minuti a fuoco basso con sale aggiunto subito. Le cipolle devono appassire, poi imbiondire, poi diventare dorate e dense. Non frettare: i sapori dolci e complessi emergono solo con tempo."},{heading:"Usare i fermentati",body:"Miso, tamari, salsa di soia, aceto di riso, kimchi, yogurt: tutti aggiungono umami senza carne. Il miso rosso in una zuppa di piselli secchi la fa sembrare un brodo di prosciutto. Usa sempre a fuoco basso o aggiunto alla fine."},{heading:"Affumicare senza affumicatore",body:"Riscalda carbone di legna su fiamma viva con le pinze. Lascialo in un pentolino di metallo. Versa 1 cucchiaino di ghee. Appoggialo nel piatto o nella pentola. Copri e lascia infondere 5 min. Funziona su dal, hummus, stufati."},{heading:"Il brodo vegetale profondo",body:"Conserva gambi di prezzemolo, parte verde del porro, bucce di carota, foglie di sedano, semi di pomodoro. Aggiungi alloro, pepe in grani e semi di senape. Cuoci 30 min (non di più: diventa amaro). Per più umami: aggiungi alghe kombu e gambi di funghi."}]},
+  { id:101, type:"manuale", title:"Fondi e Salse Madri", book:"escoffier", category:"Tecniche Base", subcategory:"Fondi", tags:["brodo","vino","burro","farina","concentrato"], desc:"Il sistema dei fondi è la colonna vertebrale della cucina classica francese. Escoffier codificò cinque salse madri da cui derivano centinaia di preparazioni.", sections:[{heading:"Fondo Bruno",body:"Ossa di manzo tostate al forno a 220 °C finché dorate. Mirepoix (cipolla, carota, sedano). Bouquet garni. Cottura 6–8 ore a sobbollore, sgrassare spesso. Ridurre fino a glace de viande per massima concentrazione."},{heading:"Fondo Bianco",body:"Carcasse di pollo o vitello non tostate. Acqua fredda, cipolla steccata di chiodi di garofano, bouquet garni. Cottura 3–4 ore a sobbollore gentile. Non far mai bollire forte: il fondo diventerebbe torbido."},{heading:"Le 5 Salse Madri",body:"Béchamel (roux bianco + latte), Velouté (roux biondo + fondo bianco), Espagnole (roux bruno + fondo bruno), Hollandaise (tuorli + burro chiarificato), Sauce Tomate (fondo + pomodoro). Ogni salsa madre dà origine a decine di salse figlie."},{heading:"Glace de Viande",body:"Riduzione estrema del fondo bruno finché nappe il cucchiaio. Usa piccole quantità come insaporitore potentissimo. Si conserva in frigo settimane."}]},
+  { id:102, type:"manuale", title:"Il Soffritto Perfetto", book:"artusi", category:"Tecniche Base", subcategory:"Basi", tags:["cipolla","aglio","carota","sedano","pomodoro"], desc:"Artusi considerava il soffritto il cuore pulsante della cucina italiana. Cipolla, carota, sedano: proporzioni e calore fanno la differenza.", sections:[{heading:"Proporzioni",body:"Regola generale: 2 parti cipolla, 1 parte carota, 1 parte sedano. Taglio brunoise fine (3–4 mm). Più fine = si dissolverà di più nel fondo."},{heading:"Calore e Sequenza",body:"Fuoco basso. Cipolla prima: appassire e diventare translucida, non dorare. Carota e sedano dopo. Il soffritto deve cuocere almeno 12–15 minuti per sviluppare la dolcezza."},{heading:"Il Grasso",body:"Olio EVO per cucina del Centro-Sud. Burro per il Nord. Strutto per preparazioni rustiche. Il grasso cambia profondamente il risultato: non sono intercambiabili."},{heading:"Errori Comuni",body:"Fuoco troppo alto (brucia e diventa amaro). Non mescolare abbastanza. Aggiungere sale troppo tardi (il sale estrae l'acqua — usalo subito)."}]},
+  { id:103, type:"manuale", title:"La Purée di Patate di Robuchon", book:"robuchon", category:"Tecniche Base", subcategory:"Contorni", tags:["patate","burro","latte","panna"], desc:"La famosa purée di Robuchon: 1/3 di burro sul peso delle patate. Scioccante nella quantità, irripetibile nel risultato.", sections:[{heading:"La Patata Giusta",body:"Ratte o BF15 — farinose ma non acquose. Cottura integrale con buccia in acqua fredda salata. Cuocile finché uno stecchino entra senza resistenza."},{heading:"Il Burro",body:"Freddo, qualità eccellente, tagliato a cubetti da 1 cm. Si aggiunge poco per volta durante la passatura al setaccio. Il burro freddo crea emulsione; caldo rende grasso."},{heading:"La Consistenza",body:"Passa le patate al setaccio fine (mai al frullatore: diventerebbero colla). Monta con il burro sul fuoco dolcissimo lavorando con energia. Aggiusta con latte caldo a filo."},{heading:"Il Rapporto",body:"250 g di burro per 1 kg di patate nella ricetta originale. Puoi scendere a 150–180 g. Mai sotto 100 g: a quel punto è purè normale."}]},
+  { id:104, type:"manuale", title:"Pasta all'Uovo – Tecnica Base", book:"appunti", category:"Tecniche Base", subcategory:"Pasta", tags:["pasta","uova","farina","semola"], desc:"Gli appunti fondamentali per una sfoglia a regola d'arte. Farina, uova e pazienza: tutto il resto è tecnica da acquisire con la pratica.", sections:[{heading:"Proporzioni Classiche",body:"100 g farina 00 + 1 tuorlo + ½ uovo intero per persona (pasta ricca). Versione semplice: 100 g farina + 1 uovo. La farina 00 da sola dà pasta più morbida; miscelata con semola (50/50) dà più mordente."},{heading:"L'Impasto",body:"Fontana di farina, uova al centro. Prima fase: sabbia. Seconda: blocco grezzo. Terza: palla liscia. Minimo 10 minuti di lavorazione energica. L'impasto deve essere sodo, non appiccicoso."},{heading:"Il Riposo",body:"Avvolgi nella pellicola. Frigo almeno 30 min, meglio 1 ora. Il glutine si rilassa e la pasta si stende senza ritrarsi. Non saltare questo passaggio."},{heading:"La Sfogliatura",body:"Stendi dal centro verso l'esterno, ruota di 45° ad ogni passata. Con la macchina: inizia dal numero più largo (1), scendi progressivamente. Per tagliatelle: 5–6. Per ravioli: 6–7."}]},
+];
+    book:"escoffier",
+    category:"Zuppe",
+    tags:["pesce","pomodoro","aglio","zafferano","vino"],
+    ingredients:["1 kg pesce misto (scorfano, gallinella)","400 g cozze","4 pomodori maturi","1 bustina zafferano","1 bulbo finocchio","4 spicchi aglio","200 ml vino bianco","Baguette e rouille q.b."],
+    time:"90 min", difficulty:"Alta",
+    desc:"La zuppa di pesce marsigliese codificata da Escoffier con rigore: brodo saporitissimo, pesci di diversa consistenza e rouille sulla baguette tostata.",
+    steps:[
+      "Prepara il fumetto con le teste e le lische dei pesci, aglio e finocchio.",
+      "Soffrigi cipolla, finocchio e aglio in olio abbondante, aggiungi pomodori e cuoci 10 minuti.",
+      "Bagna col vino bianco, unisci il fumetto e lo zafferano, porta a ebollizione vigorosa.",
+      "Aggiungi i pesci per ordine di consistenza (prima i più duri, poi i teneri).",
+      "Servi con baguette tostata e rouille a parte.",
+    ],
+    portions:6,
+  },
+  {
+    id:3, type:"ricetta",
+    title:"Risotto alla Milanese",
+    book:"artusi",
+    category:"Primi",
+    tags:["riso","brodo","burro","vino","zafferano"],
+    ingredients:["360 g riso Carnaroli","1 bustina zafferano","1 l brodo di carne caldo","80 g burro","1 cipolla piccola","100 ml vino bianco secco","80 g Parmigiano Reggiano"],
+    time:"35 min", difficulty:"Media",
+    desc:"Artusi ne fu entusiasta: il mantecato finale col burro freddo è il gesto che trasforma un semplice riso in un piatto d'autore. Il giallo dello zafferano è identità milanese.",
+    steps:[
+      "Soffriggi la cipolla tritata con metà del burro a fuoco dolce, senza colorire.",
+      "Tosta il riso a secco nella padella finché i chicchi diventano traslucidi.",
+      "Sfuma col vino bianco e lascia evaporare completamente.",
+      "Aggiungi il brodo caldo mestolo per mestolo, sempre mantenendo un leggero sobbollore.",
+      "A 3 minuti dalla fine, sciogli lo zafferano in poco brodo e uniscilo al riso.",
+      "Manteca fuori dal fuoco col burro freddo e il Parmigiano. Riposa 2 minuti.",
+    ],
+    portions:4,
+  },
+  {
+    id:4, type:"ricetta",
+    title:"Poulet Rôti",
+    book:"robuchon",
+    category:"Secondi",
+    tags:["pollo","burro","timo","aglio"],
+    ingredients:["1 pollo ruspante (1,4 kg)","60 g burro pomata","4 rametti timo fresco","4 spicchi aglio in camicia","Sale grosso, pepe nero"],
+    time:"75 min", difficulty:"Facile",
+    desc:"Il pollo arrosto più famoso di Francia. Robuchon insiste: la qualità della materia prima è sopra ogni tecnica. Pelle croccante, carne umida, profumo di burro e timo.",
+    steps:[
+      "Asciuga il pollo con carta assorbente, lascialo a temperatura ambiente 30 minuti.",
+      "Metti timo e aglio schiacciato nella cavità. Lega le cosce.",
+      "Massaggia tutta la pelle con burro pomata, sala abbondantemente.",
+      "Cuoci a 200 °C per 55 minuti, gira a metà cottura.",
+      "Riposa su tagliere inclinato 10 minuti prima di tagliare.",
+    ],
+    portions:4,
+  },
+  {
+    id:5, type:"ricetta",
+    title:"Frittata alle Erbe",
+    book:"appunti",
+    category:"Uova",
+    tags:["uova","erbe","cipolla"],
+    ingredients:["6 uova","1 mazzetto erbe miste (prezzemolo, erba cipollina, maggiorana)","½ cipolla","Sale, pepe"],
+    time:"15 min", difficulty:"Facile",
+    desc:"Veloce, nutriente, profumata. Uno dei piatti più versatili della cucina italiana — perfetta a colazione, pranzo o cena fredda.",
+    steps:[
+      "Sbatti le uova con le erbe tritate finemente, sale e pepe.",
+      "Scalda un filo d'olio in padella antiaderente, soffriggi la cipolla.",
+      "Versa le uova, abbassa il fuoco, copri e cuoci 3 minuti.",
+      "Gira la frittata con il coperchio e finisci 1 minuto.",
+    ],
+    portions:3,
+  },
+  {
+    id:6, type:"ricetta",
+    title:"Porcini al Tegame",
+    book:"artusi",
+    category:"Secondi",
+    tags:["funghi","aglio","prezzemolo","limone"],
+    ingredients:["600 g funghi porcini freschi","2 spicchi aglio","Prezzemolo fresco","Succo di ½ limone","Olio EVO, sale"],
+    time:"20 min", difficulty:"Facile",
+    desc:"Artusi amava i porcini al naturale. Una cottura veloce su piastra caldissima preserva il profumo del bosco — condimento minimale per non coprirlo.",
+    steps:[
+      "Pulisci i porcini con panno umido, non lavarli mai.",
+      "Taglia a fette spesse 1 cm e grigliali su piastra rovente senza olio.",
+      "Trasferisci in padella con olio e aglio schiacciato, 2 minuti a fuoco vivo.",
+      "Finisci con prezzemolo tritato e qualche goccia di limone. Servi subito.",
+    ],
+    portions:4,
+  },
+  /* ── MANUALI ─────────────────────────────────────────── */
+  {
+    id:101, type:"manuale",
+    title:"Fondi e Salse Madri",
+    book:"escoffier",
+    category:"Tecniche Base",
+    tags:["brodo","vino","burro","farina","concentrato"],
+    desc:"Il sistema dei fondi è la colonna vertebrale della cucina classica francese. Escoffier codificò cinque salse madri da cui derivano centinaia di preparazioni.",
+    sections:[
+      { heading:"Fondo Bruno", body:"Ossa di manzo tostate al forno a 220 °C finché dorate. Mirepoix (cipolla, carota, sedano). Bouquet garni. Cottura 6–8 ore a sobbollore, sgrassare spesso. Ridurre fino a glace de viande per massima concentrazione." },
+      { heading:"Fondo Bianco", body:"Carcasse di pollo o vitello non tostate. Acqua fredda, cipolla steccata di chiodi di garofano, bouquet garni. Cottura 3–4 ore a sobbollore gentile. Non far mai bollire forte: il fondo diventerebbe torbido." },
+      { heading:"Le 5 Salse Madri", body:"Béchamel (roux bianco + latte), Velouté (roux biondo + fondo bianco), Espagnole (roux bruno + fondo bruno), Hollandaise (tuorli + burro chiarificato), Sauce Tomate (fondo + pomodoro). Ogni salsa madre dà origine a decine di salse figlie." },
+      { heading:"Glace de Viande", body:"Riduzione estrema del fondo bruno finché nappe il cucchiaio. Usa piccole quantità come insaporitore potentissimo. Si conserva in frigo settimane." },
+    ],
+  },
+  {
+    id:102, type:"manuale",
+    title:"Il Soffritto Perfetto",
+    book:"artusi",
+    category:"Tecniche Base",
+    tags:["cipolla","aglio","carota","sedano","pomodoro"],
+    desc:"Artusi considerava il soffritto il cuore pulsante della cucina italiana. Cipolla, carota, sedano: proporzioni e calore fanno la differenza tra un piatto banale e uno memorabile.",
+    sections:[
+      { heading:"Proporzioni", body:"Regola generale: 2 parti cipolla, 1 parte carota, 1 parte sedano. Taglio brunoise fine (3–4 mm). La grandezza del taglio determina la texture finale: più fine, più si dissolverà nel fondo." },
+      { heading:"Calore e Sequenza", body:"Inizia sempre con fuoco basso. La cipolla entra prima: deve appassire e diventare translucida, non dorarsi. Carota e sedano hanno più acqua: entrano dopo. Il soffritto deve cuocere almeno 12–15 minuti per sviluppare la dolcezza." },
+      { heading:"Il Grasso", body:"Olio EVO per cucina del Centro-Sud. Burro per la cucina del Nord. Strutto per preparazioni rustiche e umbre. Il grasso cambia profondamente il risultato: non sono intercambiabili." },
+      { heading:"Errori Comuni", body:"Fuoco troppo alto (brucia e diventa amaro). Non mescolare abbastanza. Aggiungere sale troppo tardi (il sale estrae l'acqua e accelera la cottura — usalo subito)." },
+    ],
+  },
+  {
+    id:103, type:"manuale",
+    title:"La Purée di Patate",
+    book:"robuchon",
+    category:"Contorni",
+    tags:["patate","burro","latte","panna"],
+    desc:"La famosa purée di Robuchon: 1/3 di burro sul peso delle patate. Scioccante nella quantità, irripetibile nel risultato. La tecnica è semplice, la materia prima è tutto.",
+    sections:[
+      { heading:"La Patata Giusta", body:"Ratte o BF15 — varietà a pasta gialla, farinose ma non acquose. Cottura integrale con buccia in acqua fredda salata partendo da freddo. Cuocile finché uno stecchino entra senza resistenza." },
+      { heading:"Il Burro", body:"Freddo, di qualità eccellente, tagliato a cubetti da 1 cm. Si aggiunge poco per volta mentre si passa al setaccio fine. La temperatura del burro è il segreto: freddo crea emulsione, caldo rende grasso." },
+      { heading:"La Consistenza", body:"Passa le patate al setaccio fine (mai al frullatore o mixer: diventerebbero colla per via dell'amido che si rompe). Monta con il burro sul fuoco dolcissimo, lavorando con energia. Aggiusta con latte caldo a filo." },
+      { heading:"Il Rapporto", body:"Robuchon usa 250 g di burro per 1 kg di patate. Puoi scendere a 150–180 g per una versione più quotidiana. Mai sotto i 100 g: a quel punto è purè normale." },
+    ],
+  },
+  {
+    id:104, type:"manuale",
+    title:"Pasta all'Uovo – Tecnica Base",
+    book:"appunti",
+    category:"Tecniche Base",
+    tags:["pasta","uova","farina","semola"],
+    desc:"Gli appunti fondamentali per una sfoglia a regola d'arte. Farina, uova e pazienza: tutto il resto è tecnica da acquisire con la pratica.",
+    sections:[
+      { heading:"Proporzioni Classiche", body:"100 g farina 00 + 1 tuorlo + ½ uovo intero per persona (pasta ricca). Versione più semplice: 100 g farina + 1 uovo intero. La farina 00 da sola dà pasta più morbida; miscelata con semola rimacinata (50/50) dà più mordente." },
+      { heading:"L'Impasto", body:"Fontana di farina, uova al centro. Lavora con la forchetta dall'interno verso fuori, poi con le mani. Prima fase: 'sabbia'. Seconda: blocco grezzo. Terza: palla liscia. Minimo 10 minuti di lavorazione energica. L'impasto deve essere sodo, non appiccicoso." },
+      { heading:"Il Riposo", body:"Avvolgi nella pellicola. Frigo almeno 30 minuti, meglio 1 ora. Il glutine si rilassa e la pasta si stende senza ritrarsi. Non saltare questo passaggio." },
+      { heading:"La Sfogliatura", body:"Stendi dal centro verso l'esterno, ruota di 45° ad ogni passata. Se usi la macchina: inizia dal numero più largo (1), scendi progressivamente. Per tagliatelle: numero 5–6. Per ravioli: 6–7. Per sfoglia da cuocere in brodo: 4." },
+    ],
+  },
+];
+
+// ═══════════════ STATO ══════════════════════════════════════════
+var state = {
+  section: "tutti",   // ricette | manuali | tutti
+  books:   [],
+  tags:    [],
+  search:  "",
+  detail:  null,
+  theme:   "t-crema",
+};
+
+// ═══════════════ HELPERS ════════════════════════════════════════
+function qs(sel){ return document.querySelector(sel); }
+function el(tag, cls){ var e=document.createElement(tag); if(cls)e.className=cls; return e; }
+
+var STRIPE_COLORS = {
+  // Grammatica dei Sapori
+  "Legumi":"#5a7a3a","Cereali":"#8a7030","Verdure":"#3a7a5a",
+  "Dolci e Dessert":"#8a3a5a","Salse e Condimenti":"#7a4a2a",
+  "Bevande":"#3a6a8a","Fermentati e Umami":"#6a3a6a",
+  "Tecniche Trasversali":"#3a5a7a","Uova":"#b89a20",
+  // Classici
+  "Primi":"#8B6020","Secondi":"#4a7a5a","Zuppe":"#7a6030",
+  "Uova":"#b89a20","Tecniche Base":"#4a6080","Contorni":"#7a4a6a",
+  "Uova":"#b89a20",
+};
+
+function stripeColor(item){
+  return STRIPE_COLORS[item.category] || "#888";
+}
+
+function diffIcon(d){
+  return d==="Facile"?"🟢":d==="Media"?"🟡":"🔴";
+}
+
+function bookLabel(id){
+  var b = BOOKS.find(function(x){return x.id===id;});
+  return b ? b.label : id;
+}
+
+// ═══════════════ FILTRO ═════════════════════════════════════════
+function filtered(){
+  var items = ITEMS.slice();
+  if(state.section==="ricette")  items = items.filter(function(i){return i.type==="ricetta";});
+  if(state.section==="manuali")  items = items.filter(function(i){return i.type==="manuale";});
+  if(state.books.length) items = items.filter(function(i){return state.books.indexOf(i.book)>=0;});
+  if(state.tags.length)  items = items.filter(function(i){
+    return state.tags.every(function(t){return i.tags.indexOf(t)>=0;});
+  });
+  if(state.search.trim()){
+    var q = state.search.toLowerCase();
+    items = items.filter(function(i){
+      return i.title.toLowerCase().indexOf(q)>=0 ||
+             i.desc.toLowerCase().indexOf(q)>=0 ||
+             (i.ingredients||[]).some(function(ing){return ing.toLowerCase().indexOf(q)>=0;}) ||
+             (i.tags||[]).some(function(t){return t.toLowerCase().indexOf(q)>=0;});
+    });
+  }
+  return items;
+}
+
+// ═══════════════ RENDER FILTRI ══════════════════════════════════
+function renderFilters(){
+  // Libri
+  var booksInner = qs("#filterBooks .filters-inner");
+  while(booksInner.children.length > 1) booksInner.removeChild(booksInner.lastChild);
+
+  BOOKS.forEach(function(b){
+    var chip = el("button","filter-chip fsc");
+    chip.textContent = b.icon + " " + b.label;
+    if(state.books.indexOf(b.id)>=0) chip.classList.add("on");
+    chip.addEventListener("click",function(){
+      var idx = state.books.indexOf(b.id);
+      if(idx>=0) state.books.splice(idx,1); else state.books.push(b.id);
+      renderFilters(); renderGrid();
+    });
+    booksInner.appendChild(chip);
+  });
+
+  // Ingredienti — raccogli tutti i tag unici
+  var allTags = [];
+  ITEMS.forEach(function(i){ i.tags.forEach(function(t){ if(allTags.indexOf(t)<0) allTags.push(t); }); });
+  allTags.sort();
+
+  var ingInner = qs("#filterIng .ing-inner");
+  while(ingInner.children.length > 1) ingInner.removeChild(ingInner.lastChild);
+
+  allTags.forEach(function(t){
+    var chip = el("button","ing-chip fs");
+    chip.textContent = t;
+    if(state.tags.indexOf(t)>=0) chip.classList.add("on");
+    chip.addEventListener("click",function(){
+      var idx = state.tags.indexOf(t);
+      if(idx>=0) state.tags.splice(idx,1); else state.tags.push(t);
+      renderFilters(); renderGrid();
+    });
+    ingInner.appendChild(chip);
+  });
+}
+
+// ═══════════════ RENDER GRID ════════════════════════════════════
+function renderGrid(){
+  var items = filtered();
+  var grid  = qs("#grid");
+  var empty = qs("#emptyState");
+  var title = qs("#gridTitle");
+  var count = qs("#resultsCount");
+
+  var sectionNames = {ricette:"Ricette",manuali:"Manuali",tutti:"Tutto"};
+  title.firstChild.textContent = (sectionNames[state.section]||"Tutto") + " ";
+  count.textContent = "— " + items.length + " " + (items.length===1?"voce":"voci");
+
+  grid.innerHTML = "";
+
+  if(items.length===0){
+    grid.style.display = "none";
+    empty.style.display = "block";
+    return;
+  }
+  grid.style.display = "";
+  empty.style.display = "none";
+
+  items.forEach(function(item){
+    var card = el("div","card");
+    var stripe = el("div","card-stripe");
+    stripe.style.background = stripeColor(item);
+    card.appendChild(stripe);
+
+    var body = el("div","card-body");
+
+    // meta
+    var meta = el("div","card-meta");
+    var badge = el("span","card-badge");
+    badge.textContent = item.category;
+    badge.style.background = stripeColor(item)+"22";
+    badge.style.color = stripeColor(item);
+    meta.appendChild(badge);
+    var typeSpan = el("span","card-type fsc");
+    typeSpan.textContent = item.type==="ricetta"?"🍝 Ricetta":"📖 Manuale";
+    meta.appendChild(typeSpan);
+    body.appendChild(meta);
+
+    // title
+    var ttl = el("h3","card-title fd");
+    ttl.textContent = item.title;
+    body.appendChild(ttl);
+
+    // book + subcategory
+    var bk = el("p","card-book fsc");
+    bk.textContent = bookLabel(item.book) + (item.subcategory ? "  ·  " + item.subcategory : "");
+    body.appendChild(bk);
+
+    // desc
+    var desc = el("p","card-desc fd");
+    desc.textContent = item.desc.length > 100 ? item.desc.slice(0,100)+"…" : item.desc;
+    body.appendChild(desc);
+
+    // footer
+    var footer = el("div","card-footer");
+    item.tags.slice(0,3).forEach(function(t){
+      var tg = el("span","card-tag fs"); tg.textContent = t; footer.appendChild(tg);
+    });
+    if(item.time){
+      var tm = el("span","card-time fs"); tm.textContent = "⏱ "+item.time; footer.appendChild(tm);
+    }
+    if(item.difficulty){
+      var df = el("span","card-diff"); df.textContent = diffIcon(item.difficulty); footer.appendChild(df);
+    }
+    body.appendChild(footer);
+
+    card.appendChild(body);
+    card.addEventListener("click",function(){ openDetail(item); });
+    grid.appendChild(card);
+  });
+}
+
+// ═══════════════ MODAL DETTAGLIO ════════════════════════════════
+function openDetail(item){
+  state.detail = item;
+  var head = qs("#modalHead");
+  var body = qs("#modalBody");
+  var col  = stripeColor(item);
+
+  // head
+  head.innerHTML = "";
+  head.style.borderBottom = "2px solid "+col+"44";
+
+  var closeBtn = el("button","modal-close");
+  closeBtn.textContent = "✕";
+  closeBtn.addEventListener("click", closeDetail);
+  head.appendChild(closeBtn);
+
+  var badge = el("div","modal-badge fsc");
+  badge.textContent = item.category;
+  badge.style.background = col+"20"; badge.style.color = col;
+  head.appendChild(badge);
+
+  var ttl = el("h2","modal-title fd");
+  ttl.textContent = item.title;
+  head.appendChild(ttl);
+
+  var bk = el("p","modal-book fsc");
+  bk.textContent = bookLabel(item.book);
+  head.appendChild(bk);
+
+  if(item.type==="ricetta"){
+    var stats = el("div","modal-stats");
+    if(item.time){
+      var st1 = el("div","modal-stat");
+      var l1 = el("span","modal-stat-lbl fsc"); l1.textContent="Tempo";
+      var v1 = el("span","modal-stat-val fd"); v1.textContent=item.time;
+      st1.appendChild(l1); st1.appendChild(v1); stats.appendChild(st1);
+    }
+    if(item.difficulty){
+      var st2 = el("div","modal-stat");
+      var l2 = el("span","modal-stat-lbl fsc"); l2.textContent="Difficoltà";
+      var v2 = el("span","modal-stat-val fd"); v2.textContent=diffIcon(item.difficulty)+" "+item.difficulty;
+      st2.appendChild(l2); st2.appendChild(v2); stats.appendChild(st2);
+    }
+    if(item.portions){
+      var st3 = el("div","modal-stat");
+      var l3 = el("span","modal-stat-lbl fsc"); l3.textContent="Porzioni";
+      var v3 = el("span","modal-stat-val fd"); v3.textContent=item.portions+" pers.";
+      st3.appendChild(l3); st3.appendChild(v3); stats.appendChild(st3);
+    }
+    head.appendChild(stats);
+  }
+
+  // body
+  body.innerHTML = "";
+
+  // descrizione
+  var descSec = el("div");
+  var descH = el("p","modal-section-h fsc"); descH.textContent="Note";
+  var descP = el("p","modal-desc fd"); descP.textContent=item.desc;
+  descSec.appendChild(descH); descSec.appendChild(descP);
+  body.appendChild(descSec);
+
+  // ingredienti
+  if(item.ingredients && item.ingredients.length){
+    var ingSec = el("div");
+    var ingH = el("p","modal-section-h fsc"); ingH.textContent="Ingredienti";
+    var ingUl = el("ul","modal-ing-list");
+    item.ingredients.forEach(function(ing){
+      var li = el("li","fd"); li.textContent=ing; ingUl.appendChild(li);
+    });
+    ingSec.appendChild(ingH); ingSec.appendChild(ingUl);
+    body.appendChild(ingSec);
+  }
+
+  // passaggi
+  if(item.steps && item.steps.length){
+    var stSec = el("div");
+    var stH = el("p","modal-section-h fsc"); stH.textContent="Procedimento";
+    var stOl = el("ol","modal-steps");
+    item.steps.forEach(function(s){
+      var li = el("li","fd"); li.textContent=s; stOl.appendChild(li);
+    });
+    stSec.appendChild(stH); stSec.appendChild(stOl);
+    body.appendChild(stSec);
+  }
+
+  // sezioni manuale
+  if(item.sections && item.sections.length){
+    var mSec = el("div");
+    var mH = el("p","modal-section-h fsc"); mH.textContent="Contenuto";
+    mSec.appendChild(mH);
+    item.sections.forEach(function(s){
+      var block = el("div","modal-manual-sec");
+      var bH = el("p","modal-manual-sec-h fsc"); bH.textContent=s.heading;
+      var bP = el("p","modal-manual-sec-p fd"); bP.textContent=s.body;
+      block.appendChild(bH); block.appendChild(bP);
+      mSec.appendChild(block);
+    });
+    body.appendChild(mSec);
+  }
+
+  // tag
+  if(item.tags && item.tags.length){
+    var tagDiv = el("div","modal-tags");
+    item.tags.forEach(function(t){
+      var tg = el("span","modal-tag fs"); tg.textContent=t; tagDiv.appendChild(tg);
+    });
+    body.appendChild(tagDiv);
+  }
+
+  qs("#modalBg").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeDetail(){
+  qs("#modalBg").classList.remove("open");
+  document.body.style.overflow = "";
+  state.detail = null;
+}
+
+// ═══════════════ NAVIGAZIONE ════════════════════════════════════
+function openSection(sec){
+  state.section = sec;
+  state.books = [];
+  state.tags  = [];
+  state.search = "";
+  qs("#searchInp").value = "";
+
+  var titles = {ricette:"Ricette",manuali:"Manuali",tutti:"Tutto"};
+  qs("#topbarTitle").innerHTML = "La <em>Mia</em> Cucina &nbsp;·&nbsp; " + (titles[sec]||"Tutto");
+
+  renderFilters();
+  renderGrid();
+
+  qs("#landing").classList.add("gone");
+  qs("#app").classList.add("visible");
+  setTimeout(function(){ qs("#landing").style.display="none"; }, 350);
+}
+
+function goHome(){
+  qs("#landing").style.display = "";
+  setTimeout(function(){
+    qs("#landing").classList.remove("gone");
+    qs("#app").classList.remove("visible");
+  }, 20);
+}
+
+// ═══════════════ TEMA ═══════════════════════════════════════════
+var THEMES = ["t-crema","t-ebano","t-bordeaux","t-ottanio","t-carta"];
+function applyTheme(t){
+  THEMES.forEach(function(x){ document.body.classList.remove(x); });
+  if(t!=="t-crema") document.body.classList.add(t);
+  state.theme = t;
+  document.querySelectorAll(".t-dot").forEach(function(d){
+    d.classList.toggle("on", d.dataset.t===t);
+  });
+  try{ localStorage.setItem("cucina_theme",t); }catch(e){}
+}
+
+// ═══════════════ CONTATORI LANDING ══════════════════════════════
+function updateCounters(){
+  var r = ITEMS.filter(function(i){return i.type==="ricetta";}).length;
+  var m = ITEMS.filter(function(i){return i.type==="manuale";}).length;
+  qs("#cnt-ricette").textContent = r + " ricett" + (r===1?"a":"e");
+  qs("#cnt-manuali").textContent = m + " manual" + (m===1?"e":"i");
+  qs("#cnt-tutti").textContent   = ITEMS.length + " voci";
+}
+
+// ═══════════════ INIT ═══════════════════════════════════════════
+(function init(){
+  // tema salvato
+  var savedTheme;
+  try{ savedTheme = localStorage.getItem("cucina_theme"); }catch(e){}
+  applyTheme(savedTheme || "t-crema");
+
+  updateCounters();
+
+  // panel click
+  document.querySelectorAll(".panel").forEach(function(p){
+    p.addEventListener("click",function(){ openSection(p.dataset.sec); });
+  });
+
+  // back
+  qs("#btnBack").addEventListener("click", goHome);
+
+  // search
+  qs("#searchInp").addEventListener("input",function(){
+    state.search = this.value;
+    renderGrid();
+  });
+
+  // modal bg click
+  qs("#modalBg").addEventListener("click",function(e){
+    if(e.target===this) closeDetail();
+  });
+
+  // t-dot
+  document.querySelectorAll(".t-dot").forEach(function(d){
+    d.addEventListener("click",function(){ applyTheme(d.dataset.t); });
+  });
+
+  renderFilters();
+  renderGrid();
+})();
+</script>
+</body>
+</html>
